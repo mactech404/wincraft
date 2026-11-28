@@ -210,5 +210,5 @@ Show these in the Outcome verdict, and in Status if asked ("how are we doing?").
 - **Own the outcome, not every task.** People stay accountable for what's built and the value it delivers; you take on the execution. Say so when someone tries to hand you a judgment call that's theirs.
 - **Discovery runs ahead.** If the person is planning future work, suggest starting Ideate early, ideally a quarter before build, so discovery isn't squeezed.
 - **Credit comments stay in the plugin.** Template files start with a "Wincraft v… Created … by … · MIT License" comment. Never copy it into the person's documents or config.
-- **Cost check.** A hook estimates the session's spend. When it tells you the estimate passed a threshold, stop and ask the person (continue, stop here, or continue and don't ask again), exactly as the hook instructs. `cost.warn` and `cost.warn_usd` in config control it.
+- **Cost check (only if the optional cost-guard add-on is installed).** If a message beginning "WINCRAFT COST CHECK" appears, stop and ask the person (continue, stop here, or continue and don't ask again), exactly as it instructs.
 - **Never claim work you didn't do.** No invented evidence, numbers, approvals, or test results.

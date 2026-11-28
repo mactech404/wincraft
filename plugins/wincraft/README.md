@@ -71,15 +71,7 @@ To try it from a local copy before publishing, use `/plugin marketplace add /pat
 
 Wincraft does real work (research, writing several documents), so a run uses tokens. You choose how much to spend. The table says what each option costs you in quality, so you can decide.
 
-**Built-in cost check.** Wincraft estimates your session's spend from token usage. When it passes **$5**, Claude stops and asks: **continue**, **stop here** (your files are saved, resume any time), or **continue and don't ask about cost again**. It asks again at each further $5 unless you turn it off. Change the threshold or turn it off in `product/config.yaml`:
-
-```yaml
-cost:
-  warn: true      # false = never ask
-  warn_usd: 5
-```
-
-The figure is an **estimate**: it uses list prices per model family and leaves out subagent usage, so treat it as a guide, not a bill. Your real usage is in Claude Code's own usage view.
+**Optional cost guard.** Claude's plugin directory doesn't allow command hooks in listed plugins, so the spend check ships as an add-on you install yourself: [`extras/cost-guard/`](../../extras/cost-guard/README.md). When your estimated session spend passes $5 (configurable), Claude stops and asks: continue, stop here, or continue and don't ask again. The figure is an estimate (list prices, no subagent usage). Without the add-on, use Claude Code's own usage view.
 
 **Already trimmed, with no change to the documents:** guardrail specs are read only when a step needs them, Construct and Operate instructions load only when you reach those stages, and the PRD's how-to-read boilerplate is no longer copied into every PRD.
 
@@ -280,7 +272,7 @@ Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs 
 - **Reads:** files in the project you open: `CLAUDE.md`, `AGENTS.md`, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It does not read `.env` files, keys or other secrets.
 - **Writes:** only inside your project, to `product/` and `initiatives/` (markdown and YAML).
 - **Network:** during discovery, Claude's own web search and page-fetch tools look up public information. Search queries use generic terms and never include your product name (if unreleased), customer names, internal numbers or unreleased plans. Wincraft has no servers and sends nothing to its author or any third party.
-- **One hook:** `hooks/cost-guard.py` runs after tool calls (`python3`, standard library only). It reads Claude Code's local session transcript to estimate token cost, reads `cost` settings from `product/config.yaml`, and writes a small counter file to your system temp folder. It makes no network calls and sends no data anywhere. Turn its question off with `cost.warn: false`.
+- **No hooks.** Wincraft installs no hooks and runs no commands on your computer. The optional [cost guard](../../extras/cost-guard/README.md) is a separate add-on you install yourself.
 - **Does not:** change your Claude Code permission settings, install anything, or run code from your project.
 
 ## Testing the plugin
@@ -295,7 +287,7 @@ Add `--runs 1` for a cheaper pass. Evals use your Claude usage and run the plugi
 
 ## Status
 
-**Version 0.4.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
+**Version 0.4.1.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
 
 The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, agent-readable artifacts, and a dial for how much AI leads versus assists.
 
