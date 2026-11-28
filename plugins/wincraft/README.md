@@ -287,7 +287,7 @@ The `--scaffold` flag is only needed for two extra cases kept in [`extras/evals/
 
 ## Status
 
-**Version 0.4.4.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
+**Version 0.4.5.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
 
 The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, agent-readable artifacts, and a dial for how much AI leads versus assists.
 

@@ -82,7 +82,7 @@ guardrails_not_configured: []
 
 ### A1: [Assumption]
 
-- [Finding] · **External signal** · [Source title](https://…) (found YYYY-MM-DD)
+- [Finding] · **External signal** · [Source title](link to the page) (found YYYY-MM-DD)
 - [Finding] · **Customer evidence** · [Source: interview 3, anonymized]
 - **Nothing found** for [what was searched], if applicable.
 
