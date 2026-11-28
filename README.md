@@ -24,9 +24,10 @@ No product management background needed. Claude explains each step as it goes.
 8. [Things you can say](#things-you-can-say)
 9. [Who decides what](#who-decides-what)
 10. [Guardrails](#guardrails)
-11. [Testing the plugin](#testing-the-plugin)
-12. [Status](#status)
-13. [License and credit](#license-and-credit)
+11. [What Wincraft runs, reads and sends](#what-wincraft-runs-reads-and-sends)
+12. [Testing the plugin](#testing-the-plugin)
+13. [Status](#status)
+14. [License and credit](#license-and-credit)
 
 ## How it works with your project
 
@@ -271,6 +272,16 @@ Governance is built into the content, not added as extra process. Wincraft check
 Guardrails that need your references (for example, your brand guide or the markets you sell in) are optional. If you skip one, Claude says so in each document ("Brand guardrail not configured…") instead of guessing. Some rules always apply, such as never inventing evidence, personas or business rules, and never putting secrets in documents. Persona checks only ever warn.
 
 Details: [`plugins/wincraft/shared/guardrails/README.md`](plugins/wincraft/shared/guardrails/README.md)
+
+## What Wincraft runs, reads and sends
+
+Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs in the background. Everything it does is listed here.
+
+- **Reads:** files in the project you open: `CLAUDE.md`, `AGENTS.md`, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It does not read `.env` files, keys or other secrets.
+- **Writes:** only inside your project, to `product/` and `initiatives/` (markdown and YAML).
+- **Network:** during discovery, Claude's own web search and page-fetch tools look up public information. Search queries use generic terms and never include your product name (if unreleased), customer names, internal numbers or unreleased plans. Wincraft has no servers and sends nothing to its author or any third party.
+- **One hook:** `hooks/cost-guard.py` runs after tool calls (`python3`, standard library only). It reads Claude Code's local session transcript to estimate token cost, reads `cost` settings from `product/config.yaml`, and writes a small counter file to your system temp folder. It makes no network calls and sends no data anywhere. Turn its question off with `cost.warn: false`.
+- **Does not:** change your Claude Code permission settings, install anything, or run code from your project.
 
 ## Testing the plugin
 
