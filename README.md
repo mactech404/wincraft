@@ -42,7 +42,7 @@ your-project/
 
 **Context first.** The first time it runs, and again whenever those files change, Wincraft scans your project root for agent-instruction files (`CLAUDE.md`, `AGENTS.md`), your README, `docs/`, architecture decision records, package files and project skills. It writes a one-page summary to `product/context.md`: what the product is, what already exists, how it's built, and the rules new work must follow. Every line cites the file it came from, and gaps ("no architecture doc found") are stated plainly. New features and PRDs are framed against this summary, so Wincraft spots overlap with what you already have and respects your conventions. You can correct `product/context.md` by hand, and your edits are kept.
 
-It never reads `.env` files, keys or other secrets, and it never copies them into documents.
+It skips any file that may hold secrets (environment files, keys, certificates, credential stores) and never copies secrets into documents. It never asks you for an API key or password.
 
 Commit `product/` and `initiatives/` to git. Your team then shares the same settings, context and history.
 
@@ -269,7 +269,7 @@ Details: [`plugins/wincraft/shared/guardrails/README.md`](plugins/wincraft/share
 
 Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs in the background. Everything it does is listed here.
 
-- **Reads:** files in the project you open: `CLAUDE.md`, `AGENTS.md`, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It does not read `.env` files, keys or other secrets.
+- **Reads:** files in the project you open: `CLAUDE.md`, `AGENTS.md`, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It skips files that may hold secrets (environment files, keys, certificates, credential stores). It needs no API keys, tokens or passwords and asks for none.
 - **Writes:** only inside your project, to `product/` and `initiatives/` (markdown and YAML).
 - **Network:** during discovery, Claude's own web search and page-fetch tools look up public information. Search queries use generic terms and never include your product name (if unreleased), customer names, internal numbers or unreleased plans. Wincraft has no servers and sends nothing to its author or any third party.
 - **No hooks.** Wincraft installs no hooks and runs no commands on your computer. The optional [cost guard](extras/cost-guard/README.md) is a separate add-on you install yourself.
@@ -287,7 +287,7 @@ The `--scaffold` flag is only needed for two extra cases kept in [`extras/evals/
 
 ## Status
 
-**Version 0.4.3.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
+**Version 0.4.4.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
 
 The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, agent-readable artifacts, and a dial for how much AI leads versus assists.
 

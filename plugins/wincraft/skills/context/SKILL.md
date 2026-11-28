@@ -21,7 +21,7 @@ Shared files (relative to this skill's folder):
 5. **Existing Wincraft work:** `product/strategy.md`, `product/personas/`, earlier `initiatives/*/prd.md` and `insights.md`.
 6. **Extra files** listed in `context.files` in config.
 
-**Never read** `.env*`, key or certificate files, credential stores, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
+**Skip** any file that may hold secrets: environment files, key or certificate files, credential stores, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
 
 ## Steps
 
