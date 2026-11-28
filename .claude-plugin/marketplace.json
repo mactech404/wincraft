@@ -12,7 +12,7 @@
       "name": "wincraft",
       "source": "./plugins/wincraft",
       "description": "Lean product development model for Claude. Say what you want to build; Claude runs intake, discovery with real evidence, and a PRD, stopping only for your decisions.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "category": "productivity",
       "keywords": [
         "product management",

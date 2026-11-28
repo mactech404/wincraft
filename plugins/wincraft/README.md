@@ -280,10 +280,10 @@ Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs 
 The plugin ships an eval suite in `plugins/wincraft/evals/`. Each case gives Claude a realistic request and a judge checks the answer, with and without the plugin, so you can see what it adds.
 
 ```
-claude plugin eval plugins/wincraft --allow-tools Write WebSearch WebFetch --scaffold
+claude plugin eval plugins/wincraft --allow-tools Write WebSearch WebFetch
 ```
 
-Add `--runs 1` for a cheaper pass. Evals use your Claude usage and run the plugin as you, so only run them on plugins you trust.
+The `--scaffold` flag is only needed for two extra cases kept in [`extras/evals/`](../../extras/evals/README.md), because plugin directories don't accept the shell scripts they use. Add `--runs 1` for a cheaper pass. Evals use your Claude usage and run the plugin as you, so only run them on plugins you trust.
 
 ## Status
 
