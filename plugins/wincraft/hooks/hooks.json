@@ -1,0 +1,15 @@
+{
+  "description": "Wincraft cost guard: asks before a costly session keeps going",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/cost-guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

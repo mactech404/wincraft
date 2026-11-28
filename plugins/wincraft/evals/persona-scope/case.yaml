@@ -1,0 +1,10 @@
+# Wincraft v0.4.0 · Created 2026-11-27 20:49 -0500 by Damir Mustafic <mactech404@gmail.com> · MIT License
+schema_version: "1.0"
+name: persona-scope
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Write, Skill]
+  prompt: |
+    We should add a "copy link" button next to the share icon on our listing pages. Customers keep asking for it. Can you write it up?

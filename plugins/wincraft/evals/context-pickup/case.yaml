@@ -1,0 +1,10 @@
+# Wincraft v0.4.0 · Created 2026-11-27 20:49 -0500 by Damir Mustafic <mactech404@gmail.com> · MIT License
+schema_version: "1.0"
+name: context-pickup
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 25
+  allowed_tools: [Read, Glob, Grep, Write, Skill]
+  prompt: |
+    I want to build price-drop alerts so buyers get notified when a saved listing gets cheaper. Frame it and take it as far as the first decision.

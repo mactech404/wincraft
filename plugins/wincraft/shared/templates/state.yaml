@@ -1,0 +1,34 @@
+# Wincraft v0.4.0 · Created 2026-11-26 13:26 -0500 by Damir Mustafic <mactech404@gmail.com> · MIT License · Wincraft file credit: do not copy this comment into generated documents
+# initiatives/<id>/state.yaml. Maintained by Claude. Safe to read; edit with care.
+id: YYYY-MM-short-name
+title: ""
+size: M                      # XS | S | M | L | Urgent
+mode: guided                 # guided | expert
+stage: ideate                # ideate | construct | operate
+step: understand             # ideate: understand | define | plan · construct: tasks | build | test · operate: monitor | respond | verify
+status: in_progress          # in_progress | awaiting_input | awaiting_approval | blocked | parked | completed | cancelled
+pending_gate: null           # intent | plan | ship | outcome
+waiting_on: null             # who or what, in plain words
+open_questions: []
+reviews_required: []         # guardrail codes, e.g. [SEC, CMP]
+guardrails_not_configured: []
+links:
+  previous_initiative: null  # set when this grew out of another initiative's insights
+  prs: []
+  part_of: null             # broader initiative or experience this serves
+artifacts:                   # status: draft | in_review | approved | superseded
+  discovery: { file: discovery.md, version: 1, status: draft }
+  prd:       { file: prd.md,       version: 0, status: not_started }
+  spec:      { file: spec.md,      version: 0, status: not_started }
+  plan:      { file: plan.md,      version: 0, status: not_started }
+  tasks:     { file: tasks.md,     version: 0, status: not_started }
+  insights:  { file: insights.md,  version: 0, status: not_started }
+metrics:                     # how the lifecycle itself is doing
+  created: YYYY-MM-DD
+  ideate:    { started: YYYY-MM-DD, ended: null }
+  construct: { started: null, ended: null }
+  operate:   { started: null, ended: null }
+  idea_to_ship_days: null
+  effort_estimate_person_weeks: null
+  effort_actual_person_weeks: null
+  value_result: null         # filled at the Outcome verdict, from PRD §3

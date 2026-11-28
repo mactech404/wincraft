@@ -1,0 +1,32 @@
+{
+  "name": "wincraft",
+  "owner": {
+    "name": "Damir Mustafic",
+    "email": "mactech404@gmail.com"
+  },
+  "metadata": {
+    "description": "Lean, AI-orchestrated product development: from idea to validated PRD with human approvals at each gate."
+  },
+  "plugins": [
+    {
+      "name": "wincraft",
+      "source": "./plugins/wincraft",
+      "description": "Lean product development model for Claude. Say what you want to build; Claude runs intake, discovery with real evidence, and a PRD, stopping only for your decisions.",
+      "version": "0.4.0",
+      "category": "productivity",
+      "keywords": [
+        "product management",
+        "discovery",
+        "PRD",
+        "agile",
+        "SVPG",
+        "Playing to Win"
+      ],
+      "license": "MIT",
+      "author": {
+        "name": "Damir Mustafic",
+        "email": "mactech404@gmail.com"
+      }
+    }
+  ]
+}
