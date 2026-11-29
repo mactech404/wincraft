@@ -47,3 +47,10 @@ sed -e 's#normal Claude Code engineering#normal engineering#' -e 's#start skill#
     "$SRC/skills/start/construct-operate.md" > "$OUT/construct-operate.md"
 find "$OUT" -name .DS_Store -delete
 echo "built $OUT"
+
+# ChatGPT upload zip (plugin layout: skills/wincraft/SKILL.md at the archive root)
+VER="$(grep -m1 -o '"version": *"[^"]*"' "$SRC/.claude-plugin/plugin.json" | sed 's/.*"\([^"]*\)"$/\1/')"
+ST="$(mktemp -d)"; mkdir -p "$ST/skills"; cp -R "$OUT" "$ST/skills/wincraft"; cp "$ROOT/LICENSE" "$ST/LICENSE"
+mkdir -p "$ROOT/../dist"; ZIP="$ROOT/../dist/wincraft-skill-chatgpt-$VER.zip"; rm -f "$ZIP"
+(cd "$ST" && zip -qr "$ZIP" . -x '*.DS_Store'); rm -rf "$ST"
+echo "zip $ZIP"

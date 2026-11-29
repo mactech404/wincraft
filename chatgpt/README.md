@@ -36,7 +36,7 @@ OpenAI's help page says Skills are available to eligible ChatGPT Business, Enter
 3. Start a chat and mention the skill, for example `@wincraft I want to add price-drop alerts`.
 
 Things to know:
-- **Not tested.** I could not run the ChatGPT app. OpenAI does not document the upload rules (zip layout, size limits), so the zip follows the standard layout: one top-level `wincraft/` folder with `SKILL.md` inside.
+- **Not tested.** I could not run the ChatGPT app. OpenAI does not document the upload rules (zip layout, size limits), so the zip uses the plugin layout the uploader asked for: `skills/wincraft/SKILL.md` at the root of the archive, with no wrapper folder.
 - **Files.** ChatGPT may not be able to write project files. If it cannot, Wincraft shows each document in the chat instead, under the file name it would have used. Copy them into your project yourself.
 - **Your project.** Wincraft reads `CLAUDE.md`, `AGENTS.md` and your docs when it can see them. In a plain chat, paste or attach what matters.
 - ChatGPT scans uploaded skills. A skill marked "Needs Review" or "Blocked" cannot be used until it passes.
