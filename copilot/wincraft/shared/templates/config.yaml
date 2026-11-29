@@ -1,0 +1,111 @@
+# Wincraft v0.4.0 · Created 2026-11-27 18:19 -0500 by Damir Mustafic <mactech404@gmail.com> · MIT License · Wincraft file credit: do not copy this comment into generated documents
+# product/config.yaml
+# Project settings for the Wincraft plugin. Claude creates and maintains this file.
+# You can edit it by hand, or just tell Claude what to change.
+
+project:
+  name: ""                     # product name
+  description: ""              # one sentence: what it is and who it's for
+  initiatives_dir: initiatives/
+  mode: guided                 # guided | expert: how much Claude explains
+  autonomy: led                # led: Claude runs every step between gates · assisted: Claude pauses after each step for your review
+
+# Optional project-specific overrides
+prd_template: ""               # leave empty to use the plugin's PRD template
+sdd_skill: ""                  # a skill that writes technical designs for this repo, if you have one
+
+# Who approves what. In a solo project, put the same person everywhere.
+approvers:
+  default:          { name: "", email: "" }   # used for any gate left empty below
+  intent:           { name: "", email: "", backup: "" }   # Intent gate: right problem, outcome, evidence (PRD owner)
+  plan_product:     { name: "", email: "", backup: "" }   # Plan gate: PRD owner
+  plan_engineering: { name: "", email: "", backup: "" }   # Plan gate: engineering lead
+  plan_design:      { name: "", email: "", backup: "" }   # Plan gate: product designer (when there's UI)
+  code_review:      { name: "", email: "", backup: "" }
+  brand:            { name: "", email: "", backup: "" }
+  design_system:    { name: "", email: "", backup: "" }
+  security:         { name: "", email: "", backup: "" }
+  operations:       { name: "", email: "", backup: "" }
+  accessibility:    { name: "", email: "", backup: "" }
+  compliance:       { name: "", email: "", backup: "" }
+  ship:             { name: "", email: "", backup: "" }   # Ship gate: release owner
+  outcome:          { name: "", email: "", backup: "" }   # Outcome verdict
+
+guardrails:
+  enabled: [BR, DS, SEC, OPS, A11Y, CMP, INT, AI, LEAN, PER]   # INT and SEC can't be disabled
+  overrides: {}                # tighten only, e.g. { A11Y-03: Block }
+
+# Each block below is described in the plugin's shared/guardrails/<code>.md.
+# status: configured | skipped | not_applicable | unset (not asked yet)
+brand:
+  status: unset
+  skill: ""
+  guide: ""
+  terminology: ""
+  ai_imagery_allowed: false
+  legal_review_for_claims: true
+
+design_system:
+  status: unset
+  skill: ""
+  tokens: ""
+  components: ""
+  patterns: ""
+  design_files: ""
+  lint: ""
+
+security:
+  status: unset
+  policy: ""
+  data_classes: [Public, Internal, Confidential, Restricted]
+  restricted_data: [personal, payment, health, credentials]
+  ci_checks: []
+  vendor_review_required: true
+
+operations:
+  status: unset
+  service_catalog: ""
+  observability: ""
+  feature_flags: ""
+  freeze_windows: []
+  runbook_dir: docs/runbooks/
+  post_release_checks: [1h, 24h, 7d]
+  expedited_followup: 2bd
+
+accessibility:
+  status: configured           # on by default
+  standard: WCAG 2.2 AA
+  ci_checker: ""
+  manual_test_required: true
+  markets: []
+
+compliance:
+  status: unset
+  markets: []
+  regimes: []
+  policies: {}
+  product_rules: ""
+  sector: ""
+  open_source_policy: ""
+
+ai:
+  status: unset
+  policy: ""
+  approved_models: []
+  evals: evals/
+
+personas:
+  status: unset                # configured | skipped | not_applicable | unset
+  dir: product/personas/       # one markdown file per persona; Wincraft never invents them
+
+context:
+  files: []                    # extra files to read for project context, besides CLAUDE.md, AGENTS.md, README and docs/
+  refresh: on_change           # on_change | manual
+
+cost:
+  warn: true                   # ask before a costly session keeps going; say "don't ask about cost again" to turn off
+  warn_usd: 5                  # estimated spend that triggers the question (asked again at each multiple)
+
+lean:
+  max_capability_months: 6
+  questions_per_stage: 1

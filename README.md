@@ -65,6 +65,8 @@ or run `/wincraft:start`.
 
 The first time, Wincraft sets itself up without a form: it detects your product name, picks sensible defaults (you approve everything, Claude runs each stage and stops only for your decisions), tells you what it chose in one line, builds the project context, and carries on with your request. Change any default by saying so.
 
+**Using GitHub Copilot (CLI or VS Code)?** A Copilot version of the skill is in [`copilot/`](copilot/README.md). Copy `copilot/wincraft` into `.github/skills/` in your project.
+
 To try it from a local copy before publishing, use `/plugin marketplace add /path/to/wincraft`.
 
 ### Cost and speed: your options
