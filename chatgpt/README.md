@@ -34,7 +34,7 @@ OpenAI's help page says Skills are available to eligible ChatGPT Business, Enter
 1. Download `wincraft-skill-chatgpt-<version>.zip` from the [releases page](https://github.com/mactech404/wincraft/releases).
 2. In ChatGPT, open **Plugins**, add a plugin, and upload the zip. (Path used when tested: **Plugins → Plugin Directory → Skills → Add → Upload from your computer**. Menu names may change.)
 3. Install it from the plugin page (**Install plugin**).
-4. Start a chat and mention the skill, for example `@wincraft I want to add price-drop alerts`.
+4. Start a chat and invoke it with `@wincraft`, for example `@wincraft I want to add price-drop alerts`. This works for the plugin and its skill.
 
 Things to know:
 - **Install tested.** The zip uploads and installs in the ChatGPT app, and shows the Wincraft name, version, developer and icon. A full run in ChatGPT has not been tested. OpenAI does not document every upload rule, and the first zip layout was rejected, so the zip uses the plugin layout the uploader asked for: `skills/wincraft/SKILL.md` at the root of the archive, with no wrapper folder. It also carries a `.codex-plugin/plugin.json` manifest and icons, so ChatGPT shows the name, version, links and icon.
