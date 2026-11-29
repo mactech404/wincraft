@@ -51,6 +51,44 @@ echo "built $OUT"
 # ChatGPT upload zip (plugin layout: skills/wincraft/SKILL.md at the archive root)
 VER="$(grep -m1 -o '"version": *"[^"]*"' "$SRC/.claude-plugin/plugin.json" | sed 's/.*"\([^"]*\)"$/\1/')"
 ST="$(mktemp -d)"; mkdir -p "$ST/skills"; cp -R "$OUT" "$ST/skills/wincraft"; cp "$ROOT/LICENSE" "$ST/LICENSE"
+# manifest + icons so ChatGPT shows name, version, links and the icon
+mkdir -p "$ST/.codex-plugin" "$ST/assets" "$ST/skills/wincraft/agents" "$ST/skills/wincraft/assets"
+cp "$SRC/.claude-plugin/icon.png" "$ST/assets/icon.png"; cp "$SRC/.claude-plugin/icon.png" "$ST/assets/logo.png"
+cp "$SRC/.claude-plugin/icon.png" "$ST/skills/wincraft/assets/icon.png"
+cat > "$ST/.codex-plugin/plugin.json" <<JSON
+{
+  "name": "wincraft",
+  "version": "$VER",
+  "description": "A lean product development workflow: validate an idea with real evidence, define it, build it, and check the results. You decide at four gates.",
+  "author": { "name": "Damir Mustafic", "url": "https://github.com/mactech404" },
+  "homepage": "https://github.com/mactech404/wincraft",
+  "repository": "https://github.com/mactech404/wincraft",
+  "license": "MIT",
+  "keywords": ["product management", "discovery", "prd", "workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Wincraft",
+    "shortDescription": "Lean product workflow",
+    "longDescription": "Takes a product idea from discovery through requirements to build and results. It researches with cited sources, rates its own confidence, sizes the work, and stops at four gates where you decide. Craft builds it. Art knows when to stop.",
+    "developerName": "Damir Mustafic",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/mactech404/wincraft",
+    "defaultPrompt": ["I have an idea for a new feature. Help me validate it.", "Where do my initiatives stand?"],
+    "brandColor": "#F6C650",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}
+JSON
+cat > "$ST/skills/wincraft/agents/openai.yaml" <<YAML
+interface:
+  display_name: "Wincraft"
+  short_description: "Lean product workflow, from idea to results"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#F6C650"
+YAML
 mkdir -p "$ROOT/../dist"; ZIP="$ROOT/../dist/wincraft-skill-chatgpt-$VER.zip"; rm -f "$ZIP"
 (cd "$ST" && zip -qr "$ZIP" . -x '*.DS_Store'); rm -rf "$ST"
 echo "zip $ZIP"
