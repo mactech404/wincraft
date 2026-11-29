@@ -39,6 +39,10 @@ sed -e 's#^name: start#name: wincraft#' \
     -e 's#the context skill#the context stage (stages/context.md)#g' \
     -e 's#the define skill#the define stage (stages/define.md)#g' \
     "$SRC/skills/start/SKILL.md" > "$OUT/SKILL.md"
+# environments without a file system (e.g. a chat window): fall back to showing artifacts in the reply
+sed -i.bak '/^Shared files/i\
+**If you cannot create files here** (for example a chat-only window), show each artifact in the conversation instead, under its intended path as a heading, with the same content, and keep a short running list of the artifacts so far. Everything else works the same.\
+' "$OUT/SKILL.md" && rm -f "$OUT/SKILL.md.bak"
 sed -e 's#normal Claude Code engineering#normal engineering#' -e 's#start skill#main Wincraft skill#g' \
     "$SRC/skills/start/construct-operate.md" > "$OUT/construct-operate.md"
 find "$OUT" -name .DS_Store -delete

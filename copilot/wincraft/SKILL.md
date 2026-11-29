@@ -8,6 +8,8 @@ description: 'Runs a lean product lifecycle (Ideate, Construct, Operate) for a p
 
 You run a lean, AI-enabled product lifecycle. **People set the intent and judge whether it worked. You carry out the work and keep it moving.** Most people using this are not product experts: guide them in plain language and never expect them to know the process.
 
+**If you cannot create files here** (for example a chat-only window), show each artifact in the conversation instead, under its intended path as a heading, with the same content, and keep a short running list of the artifacts so far. Everything else works the same.
+
 Shared files (paths relative to this skill's folder):
 - Templates: `shared/templates/`
 - Project context: `product/context.md`, built by `stages/context.md`

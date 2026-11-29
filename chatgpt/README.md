@@ -1,0 +1,48 @@
+<!-- Wincraft v0.4.5 · Created 2026-11-29 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
+# Wincraft for ChatGPT and Codex
+
+Wincraft also runs as an [agent skill](https://developers.openai.com/codex/skills) in OpenAI's tools. It is the same skill used for GitHub Copilot, in [`copilot/wincraft/`](../copilot/wincraft/), so there is one version to maintain.
+
+| Where | Status |
+|---|---|
+| **Codex CLI** (and the Codex app / IDE extension) | Tested, works with files |
+| **ChatGPT app** (Skills) | Not tested. See below |
+
+## Codex CLI
+
+Copy the folder into your project, or into `~/.agents/skills/` for every project:
+
+```bash
+mkdir -p .agents/skills
+cp -R path/to/wincraft/copilot/wincraft .agents/skills/wincraft
+```
+
+Then ask for what you want and name the skill:
+
+```
+$wincraft I want to add price-drop alerts for buyers watching an item.
+```
+
+Wincraft sets itself up on the first run, researches the idea, writes `product/` and `initiatives/` files, and stops at your decision gates.
+
+**Tested:** Codex CLI 0.172.0, empty project with a one-line README, prompt "add auction end-time reminders, no data yet". The skill ran, wrote the discovery, PRD, decisions, state and interview-kit files, cited three sources with access dates, and stopped at the Intent gate with size M, Low confidence, and the options proceed, test first, stop. Not tested: Construct and Operate stages, and the Codex app.
+
+## ChatGPT app
+
+OpenAI's help page says Skills are available to eligible ChatGPT Business, Enterprise, Healthcare and Edu workspaces, subject to workspace settings. Free, Plus and Pro are not listed.
+
+1. Download `wincraft-skill-chatgpt-<version>.zip` from the [releases page](https://github.com/mactech404/wincraft/releases).
+2. In ChatGPT: sidebar **Plugins → Plugin Directory → Skills → Add → Upload from your computer**.
+3. Start a chat and mention the skill, for example `@wincraft I want to add price-drop alerts`.
+
+Things to know:
+- **Not tested.** I could not run the ChatGPT app. OpenAI does not document the upload rules (zip layout, size limits), so the zip follows the standard layout: one top-level `wincraft/` folder with `SKILL.md` inside.
+- **Files.** ChatGPT may not be able to write project files. If it cannot, Wincraft shows each document in the chat instead, under the file name it would have used. Copy them into your project yourself.
+- **Your project.** Wincraft reads `CLAUDE.md`, `AGENTS.md` and your docs when it can see them. In a plain chat, paste or attach what matters.
+- ChatGPT scans uploaded skills. A skill marked "Needs Review" or "Blocked" cannot be used until it passes.
+
+## Rebuild
+
+```bash
+bash extras/copilot/build.sh
+```
