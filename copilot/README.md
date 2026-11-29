@@ -30,6 +30,8 @@ Say what you want, or name the skill:
 I want to add price-drop alerts for buyers watching an item. Use the /wincraft skill.
 ```
 
+For best results, start the session from your project's folder so it can read your existing context.
+
 Wincraft sets itself up on the first run, reads your project's `CLAUDE.md`, `AGENTS.md`, README and docs, researches the idea, writes the discovery and PRD files under `initiatives/`, and stops at your decision gates.
 
 ## What is the same, and what differs

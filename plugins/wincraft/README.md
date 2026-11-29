@@ -40,6 +40,8 @@ your-project/
   initiatives/                          ← one folder per feature or idea, with all its documents
 ```
 
+**For best results, start Wincraft from inside your project.** Open your project folder first (in Claude Code, Copilot, Codex, or a ChatGPT project that has your files) so Wincraft can see `CLAUDE.md`, `AGENTS.md`, your README and `docs/`. Without them it still works, but it starts from the idea alone and your answers will be more generic.
+
 **Context first.** The first time it runs, and again whenever those files change, Wincraft scans your project root for agent-instruction files (`CLAUDE.md`, `AGENTS.md`), your README, `docs/`, architecture decision records, package files and project skills. It writes a one-page summary to `product/context.md`: what the product is, what already exists, how it's built, and the rules new work must follow. Every line cites the file it came from, and gaps ("no architecture doc found") are stated plainly. New features and PRDs are framed against this summary, so Wincraft spots overlap with what you already have and respects your conventions. You can correct `product/context.md` by hand, and your edits are kept.
 
 It skips any file that may hold secrets (environment files, keys, certificates, credential stores) and never copies secrets into documents. It never asks you for an API key or password.
