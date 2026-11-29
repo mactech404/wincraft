@@ -67,7 +67,7 @@ The first time, Wincraft sets itself up without a form: it detects your product 
 
 **Using GitHub Copilot (CLI or VS Code)?** A Copilot version of the skill is in [`copilot/`](copilot/README.md). Copy `copilot/wincraft` into `.github/skills/` in your project.
 
-**Using ChatGPT or Codex?** See [`chatgpt/`](chatgpt/README.md). It is tested in Codex CLI. The ChatGPT app upload is untested.
+**Using ChatGPT or Codex?** See [`chatgpt/`](chatgpt/README.md). It is tested in Codex CLI. The ChatGPT app upload and listing work; full runs there are untested.
 
 To try it from a local copy before publishing, use `/plugin marketplace add /path/to/wincraft`.
 

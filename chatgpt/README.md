@@ -6,7 +6,7 @@ Wincraft also runs as an [agent skill](https://developers.openai.com/codex/skill
 | Where | Status |
 |---|---|
 | **Codex CLI** (and the Codex app / IDE extension) | Tested, works with files |
-| **ChatGPT app** (Skills) | Not tested. See below |
+| **ChatGPT app** (Plugins / Skills) | Upload and listing tested (name, version, icon). Full runs not tested. See below |
 
 ## Codex CLI
 
@@ -36,7 +36,7 @@ OpenAI's help page says Skills are available to eligible ChatGPT Business, Enter
 3. Start a chat and mention the skill, for example `@wincraft I want to add price-drop alerts`.
 
 Things to know:
-- **Not tested.** I could not run the ChatGPT app. OpenAI does not document the upload rules (zip layout, size limits), so the zip uses the plugin layout the uploader asked for: `skills/wincraft/SKILL.md` at the root of the archive, with no wrapper folder. It also carries a `.codex-plugin/plugin.json` manifest and icons, so ChatGPT shows the name, version, links and icon.
+- **Upload tested.** The zip uploads in the ChatGPT app and shows the Wincraft name, version, developer and icon. A full run in ChatGPT has not been tested. OpenAI does not document every upload rule, and the first zip layout was rejected, so the zip uses the plugin layout the uploader asked for: `skills/wincraft/SKILL.md` at the root of the archive, with no wrapper folder. It also carries a `.codex-plugin/plugin.json` manifest and icons, so ChatGPT shows the name, version, links and icon.
 - **Files.** ChatGPT may not be able to write project files. If it cannot, Wincraft shows each document in the chat instead, under the file name it would have used. Copy them into your project yourself.
 - **Your project.** Wincraft reads `CLAUDE.md`, `AGENTS.md` and your docs when it can see them. In a plain chat, paste or attach what matters.
 - ChatGPT scans uploaded skills. A skill marked "Needs Review" or "Blocked" cannot be used until it passes.
