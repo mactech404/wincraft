@@ -17,16 +17,16 @@ guardrails_not_configured: []
 
 **Contents**
 
-- 0\. Request and framing
+- 0. Request and framing
 - 0.1 Strategy fit *(sizes M and L)*
-- 1\. Problem and customer
+- 1. Problem and customer
 - 1.1 User journey *(sizes M and L, when the experience matters)*
-- 2\. Riskiest assumptions
-- 3\. What we found
-- 4\. Tests
-- 5\. Solution options
-- 6\. Open questions
-- 7\. Discovery summary *(feeds the Intent gate)*
+- 2. Riskiest assumptions
+- 3. What we found
+- 4. Tests
+- 5. Solution options
+- 6. Open questions
+- 7. Discovery summary *(feeds the Intent gate)*
 
 
 *The first link in the chain. Holds everything learned before the PRD: the request, strategy fit, evidence, and options. Living: update it when new evidence arrives.*

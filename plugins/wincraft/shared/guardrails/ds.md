@@ -11,14 +11,14 @@ owner_role: Design system owner (or Product Designer)
 
 **Contents**
 
-- 1\. Purpose
-- 2\. When it applies
-- 3\. Sources of truth
-- 4\. Rules
-- 5\. Review triggers
-- 6\. In the artifacts
-- 7\. Exceptions
-- 8\. Configuration
+- 1. Purpose
+- 2. When it applies
+- 3. Sources of truth
+- 4. Rules
+- 5. Review triggers
+- 6. In the artifacts
+- 7. Exceptions
+- 8. Configuration
 - Setup: references and defaults
 
 
@@ -114,12 +114,12 @@ design_system:
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
-| Design-system skill | `design_system.skill` | Skill holding tokens and component guidance | `acme-design-system` | none |
-| Tokens | `design_system.tokens` | Path to token files | `src/styles/tokens.css` | Offered from repo if found |
-| Components | `design_system.components` | Path to shared component library | `src/components/ui/` | Offered from repo if found |
-| Patterns | `design_system.patterns` | Path or URL to pattern docs | `docs/patterns/` | none |
-| Design files | `design_system.design_files` | Design library link | Figma library URL | none |
-| Lint | `design_system.lint` | Rule set that flags hard-coded values | `stylelint-config-acme` | none |
+| Design-system skill | design_system / skill | Skill holding tokens and component guidance | `acme-design-system` | none |
+| Tokens | design_system / tokens | Path to token files | `src/styles/tokens.css` | Offered from repo if found |
+| Components | design_system / components | Path to shared component library | `src/components/ui/` | Offered from repo if found |
+| Patterns | design_system / patterns | Path or URL to pattern docs | `docs/patterns/` | none |
+| Design files | design_system / design_files | Design library link | Figma library URL | none |
+| Lint | design_system / lint | Rule set that flags hard-coded values | `stylelint-config-acme` | none |
 
 **What Claude asks:** "Is there a design system I should build UI from? I found [detected path], should I use it? Or give me a skill name, path, or link, or say skip."
 

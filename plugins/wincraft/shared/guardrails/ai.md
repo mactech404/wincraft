@@ -79,10 +79,10 @@ ai:
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
-| AI use policy | `ai.policy` | Company AI use policy | `docs/policies/ai.md` | none |
-| Approved models | `ai.approved_models` | Models and providers allowed | `[claude-opus-5-5]` | none |
-| Eval sets | `ai.evals` | Where AI feature evals live | `evals/` | Created per feature |
-| AI regulation | via `compliance.regimes` | e.g., `EU_AI_Act` | — | none |
+| AI use policy | ai / policy | Company AI use policy | `docs/policies/ai.md` | none |
+| Approved models | ai / approved_models | Models and providers allowed | `[claude-opus-5-5]` | none |
+| Eval sets | ai / evals | Where AI feature evals live | `evals/` | Created per feature |
+| AI regulation | via compliance / regimes | e.g., `EU_AI_Act` | — | none |
 
 **What Claude asks (only when the product has an AI feature, or at setup if the company has an AI policy):** "Is there an AI use policy or a list of approved models I should follow? Give me a file or list, or say skip."
 

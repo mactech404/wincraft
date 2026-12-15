@@ -11,14 +11,14 @@ owner_role: Operations / on-call owner
 
 **Contents**
 
-- 1\. Purpose
-- 2\. When it applies
-- 3\. Sources of truth
-- 4\. Rules
-- 5\. Review triggers
-- 6\. In the artifacts
-- 7\. Exceptions
-- 8\. Configuration
+- 1. Purpose
+- 2. When it applies
+- 3. Sources of truth
+- 4. Rules
+- 5. Review triggers
+- 6. In the artifacts
+- 7. Exceptions
+- 8. Configuration
 - Setup: references and defaults
 
 
@@ -102,12 +102,12 @@ operations:
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
-| Service catalog | `operations.service_catalog` | Where service ownership is listed | `docs/services.md` | Owners asked per initiative |
-| Observability | `operations.observability` | Logging, metrics, alerting tools | `Datadog`, dashboard URL | Generic checklist |
-| Feature flags | `operations.feature_flags` | Flag system in use | `LaunchDarkly`, `env flags` | Detected from repo if present |
-| Freeze windows | `operations.freeze_windows` | Dates releases are blocked | `["2026-12-20..2027-01-02"]` | none |
-| Runbook folder | `operations.runbook_dir` | Where runbooks live | `docs/runbooks/` | `docs/runbooks/` |
-| Post-release checks | `operations.post_release_checks` | When Claude checks health | `[1h, 24h, 7d]` | `[1h, 24h, 7d]` |
+| Service catalog | operations / service_catalog | Where service ownership is listed | `docs/services.md` | Owners asked per initiative |
+| Observability | operations / observability | Logging, metrics, alerting tools | `Datadog`, dashboard URL | Generic checklist |
+| Feature flags | operations / feature_flags | Flag system in use | `LaunchDarkly`, `env flags` | Detected from repo if present |
+| Freeze windows | operations / freeze_windows | Dates releases are blocked | `["2026-12-20..2027-01-02"]` | none |
+| Runbook folder | operations / runbook_dir | Where runbooks live | `docs/runbooks/` | `docs/runbooks/` |
+| Post-release checks | operations / post_release_checks | When Claude checks health | `[1h, 24h, 7d]` | `[1h, 24h, 7d]` |
 
 **What Claude asks:** "How do you run things in production? Tell me your monitoring tool, how you do feature flags, and any release freeze dates, or say skip and I'll use a generic readiness checklist."
 

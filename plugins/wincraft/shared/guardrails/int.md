@@ -61,4 +61,4 @@ Evidence labels and confidence in discovery and PRD; requirement IDs and "Traces
 
 **No references needed.** This guardrail is always on and can't be skipped or set to not applicable. Claude never asks for setup for it.
 
-**Optional:** projects can tighten Warn rules to Block in `guardrails.overrides`, for example `{ INT-04: Block }`.
+**Optional:** projects can tighten Warn rules to Block in guardrails / overrides, for example `{ INT-04: Block }`.

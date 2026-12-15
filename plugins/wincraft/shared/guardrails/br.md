@@ -80,11 +80,11 @@ brand:
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
-| Brand skill | `brand.skill` | Name of a brand or brand-kit skill | `acme-brand-kit` | none |
-| Brand guide | `brand.guide` | Path or URL to voice, tone, imagery, logo rules | `docs/brand/guide.md` | none |
-| Terminology | `brand.terminology` | Approved product and feature names, words to avoid | `docs/brand/terms.md` | none |
-| AI imagery | `brand.ai_imagery_allowed` | Whether AI-generated images may be used | `false` | `false` |
-| Claims review | `brand.legal_review_for_claims` | Whether claims go to Compliance | `true` | `true` |
+| Brand skill | brand / skill | Name of a brand or brand-kit skill | `acme-brand-kit` | none |
+| Brand guide | brand / guide | Path or URL to voice, tone, imagery, logo rules | `docs/brand/guide.md` | none |
+| Terminology | brand / terminology | Approved product and feature names, words to avoid | `docs/brand/terms.md` | none |
+| AI imagery | brand / ai_imagery_allowed | Whether AI-generated images may be used | `false` | `false` |
+| Claims review | brand / legal_review_for_claims | Whether claims go to Compliance | `true` | `true` |
 
 **What Claude asks:** "Do you have a brand guide or brand skill I should follow for anything customers will see? You can give me a file, a link, or a skill name, or say skip."
 

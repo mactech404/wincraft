@@ -55,8 +55,6 @@ Once Wincraft is enabled, open your project folder and say what you want:
 I want to add price-drop alerts for buyers watching an item.
 ```
 
-or run `/wincraft:start`.
-
 The first time, Wincraft sets itself up without a form: it detects your product name, picks sensible defaults (you approve everything, Claude runs each stage and stops only for your decisions), tells you what it chose in one line, builds the project context, and carries on with your request. Change any default by saying so.
 
 ### Cost and speed: your options
@@ -74,7 +72,7 @@ Wincraft does real work (research, writing several documents), so a run uses tok
 | Provide context and personas once | AI guidance files, `product/personas/` | Fewer clarifying questions and less re-reading | Better fit to your project |
 | Expert mode | Say "switch to expert mode" | Fewer explanatory words | None on the documents; shorter explanations |
 | Skip optional setup | Skip guardrails you don't need ("skip"); they're noted as not checked | Saves guardrail reading and review | Those checks don't run, and each document says so |
-| Pick the model | Use Claude Code's `/model` | A smaller model costs less | **Can lower quality.** Research and judgment are weaker on smaller models; try it on small work first |
+| Pick the model | Choose a different model in your app | A smaller model costs less | **Can lower quality.** Research and judgment are weaker on smaller models; try it on small work first |
 | Stop at the first gate | Answer **stop** or **test first** at the Intent gate | Avoids writing the spec and plan for ideas that aren't worth building | None. This is the cheapest way to avoid wasted work |
 
 
@@ -104,7 +102,7 @@ To set these up, say **"set up guardrails"** for a guided three-minute pass (it 
 Every feature Wincraft suggests names **the persona it is intended for**, so nobody builds "for users" in general.
 
 - **Wincraft never invents personas.** You create them. If none exist, it says "Personas: none defined", offers you a blank template, marks scope "unspecified" and carries on.
-- **One markdown file per persona** in `product/personas/` (the folder is configurable with `personas.dir`). Use the template at [`plugins/wincraft/shared/templates/persona.md`](plugins/wincraft/shared/templates/persona.md):
+- **One markdown file per persona** in `product/personas/` (the folder is configurable with personas / dir). Use the template at [`plugins/wincraft/shared/templates/persona.md`](plugins/wincraft/shared/templates/persona.md):
 
   ```yaml
   ---
@@ -255,7 +253,7 @@ Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs 
 
 ## Status
 
-**Version 0.4.7.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
+**Version 0.4.8.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
 
 The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, assistant-readable artifacts, and a dial for how much AI leads versus assists.
 

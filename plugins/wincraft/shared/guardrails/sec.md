@@ -11,14 +11,14 @@ owner_role: Security owner
 
 **Contents**
 
-- 1\. Purpose
-- 2\. When it applies
-- 3\. Sources of truth
-- 4\. Rules
-- 5\. Review triggers
-- 6\. In the artifacts
-- 7\. Exceptions
-- 8\. Configuration
+- 1. Purpose
+- 2. When it applies
+- 3. Sources of truth
+- 4. Rules
+- 5. Review triggers
+- 6. In the artifacts
+- 7. Exceptions
+- 8. Configuration
 - Setup: references and defaults
 
 
@@ -107,11 +107,11 @@ security:
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
-| Security policy | `security.policy` | Path or URL to the company policy | `docs/security/policy.md` | none |
-| Data classes | `security.data_classes` | Your classification levels | `[Public, Internal, Confidential, Restricted]` | Those four |
-| Restricted data | `security.restricted_data` | Data types that always trigger review | `[personal, payment, health, logins]` | Those four |
-| CI checks | `security.ci_checks` | Security checks that must pass | `[secret_scan, dependency_scan, sast]` | Whatever Claude finds in the CI config |
-| Vendor review | `security.vendor_review_required` | Whether new vendors need review | `true` | `true` |
+| Security policy | security / policy | Path or URL to the company policy | `docs/security/policy.md` | none |
+| Data classes | security / data_classes | Your classification levels | `[Public, Internal, Confidential, Restricted]` | Those four |
+| Restricted data | security / restricted_data | Data types that always trigger review | `[personal, payment, health, logins]` | Those four |
+| CI checks | security / ci_checks | Security checks that must pass | `[secret_scan, dependency_scan, sast]` | Whatever Claude finds in the CI config |
+| Vendor review | security / vendor_review_required | Whether new vendors need review | `true` | `true` |
 
 **What Claude asks:** "Is there a security policy or data classification I should apply? If not, I'll use a standard four-level classification. Give me a file or link, confirm the default, or say skip."
 

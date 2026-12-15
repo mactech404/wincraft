@@ -34,7 +34,7 @@ product/personas/
 Rules for reading the folder:
 - Read every `*.md` file except `README.md` and any file whose name contains `template`.
 - A persona's ID comes from its front matter (`id: P-01`), else from the file name prefix.
-- The folder is set by `personas.dir` in `product/config.yaml` (default `product/personas/`).
+- The folder is set by personas / dir in `product/config.yaml` (default `product/personas/`).
 - Template for a new persona: `../templates/persona.md`.
 
 ## 4. Rules

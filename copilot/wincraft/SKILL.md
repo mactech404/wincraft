@@ -50,7 +50,7 @@ Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.
 
 1. **Find the project config** at `product/config.yaml`.
    - Missing → first run (also run the **context** stage, `stages/context.md`, right after setup, so the project's own files are read before framing). Say in one or two sentences what this does, then run **Quick setup** from `stages/setup.md`. Don't block on setup or guardrails: setup must never delay producing the first artifact.
-1b. **Load project context.** Read `product/context.md`. If it's missing, run the context stage (stages/context.md). If `context.refresh` is `on_change` and its `sources_hash` no longer matches the source files, refresh it first and say so in one line.
+1b. **Load project context.** Read `product/context.md`. If it's missing, run the context stage (stages/context.md). If context / refresh is `on_change` and its `sources_hash` no longer matches the source files, refresh it first and say so in one line.
 2. **Work out what the person wants:**
    - A new idea or request → start **Ideate** (§4).
    - "Continue", or a reference to an initiative → load its `state.yaml` and resume.
@@ -69,7 +69,7 @@ Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.
 5. Need something only a person has → ask once, bundled for this step, with a suggested answer, and **stop**.
 6. Otherwise keep going.
 
-**Autonomy** (`project.autonomy` in config):
+**Autonomy** (project / autonomy in config):
 - **led** (default): you run every step between gates without asking. After framing a new request, post your read and continue: "Here's how I understand it… I'm starting discovery; tell me if I've got it wrong."
 - **assisted**: you pause after each step for the person to review before moving on. For teams who want to lead each step themselves.
 
@@ -123,7 +123,7 @@ Read `construct-operate.md` (in this skill's folder) **only when an initiative r
 
 ## 7. Gates and decisions
 
-Four gates in total: **Intent**, **Plan**, **Ship**, and **Outcome verdict**. Expert reviews (security, compliance, brand, design system…) join a gate only when a guardrail trigger fires. Approvers come from `approvers.<gate>` in config, else `approvers.default`.
+Four gates in total: **Intent**, **Plan**, **Ship**, and **Outcome verdict**. Expert reviews (security, compliance, brand, design system…) join a gate only when a guardrail trigger fires. Approvers come from `approvers.<gate>` in config, else approvers / default.
 
 **Gate message format** (short; the artifact has the detail):
 

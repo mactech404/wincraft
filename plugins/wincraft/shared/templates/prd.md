@@ -29,16 +29,16 @@ personas_used: []                     # persona IDs from product/personas/, or [
 **Contents**
 
 - Intent summary
-- 1\. Strategic Alignment
-- 2\. Problem & Evidence
-- 3\. Hypothesis, Outcomes & Measures
-- 4\. Capability Definition
-- 5\. Phasing & Value Slices
-- 6\. Dependencies & Enablers
-- 7\. Validation & Experimentation Plan
-- 8\. Risks & Open Questions
-- 9\. Launch, Adoption & Results
-- 10\. Decisions
+- 1. Strategic Alignment
+- 2. Problem & Evidence
+- 3. Hypothesis, Outcomes & Measures
+- 4. Capability Definition
+- 5. Phasing & Value Slices
+- 6. Dependencies & Enablers
+- 7. Validation & Experimentation Plan
+- 8. Risks & Open Questions
+- 9. Launch, Adoption & Results
+- 10. Decisions
 - PRD readiness check (Intent gate)
 
 

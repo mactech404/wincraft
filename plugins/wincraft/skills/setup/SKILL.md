@@ -26,7 +26,7 @@ Run this when `product/config.yaml` doesn't exist. Goal: get to the person's ide
 
    Ask a setup question only when you can't proceed without the answer, never more than **one**, and never about the code location, product description, or approvers on a first run. Never ask the person the questions you can answer yourself.
 
-4. Write the config. Set `approvers.default` to the approver and `project.autonomy` to `led` or `assisted`. Create `product/strategy.md` from the template only if the person wants to; otherwise the strategy check offers to draft it later.
+4. Write the config. Set approvers / default to the approver and project / autonomy to `led` or `assisted`. Create `product/strategy.md` from the template only if the person wants to; otherwise the strategy check offers to draft it later.
 5. **Assistant guidance file.** If the repo has an AI guidance file (the file that tells AI assistants how to work in the repo), add (with permission, shown as a diff) two lines pointing assistants to `product/` and `initiatives/`. If it has none, offer to create a short one with that pointer. Don't block on it.
 6. **Context.** Run the context skill (`../context/SKILL.md`) to build `product/context.md` from the project's files. Don't ask the person anything for it.
 7. Return to the start skill and continue with the person's request.
@@ -48,7 +48,7 @@ For each enabled guardrail with `status: unset`, in this order: **PER, CMP, SEC,
    | A11Y | axe, pa11y, Lighthouse, or eslint-plugin-jsx-a11y in dependencies or CI |
    | CMP | privacy policy or terms pages, `docs/policies`, currency or locale options that hint at markets |
    | AI | AI SDKs in dependencies (Anthropic, OpenAI, etc.), `docs/ai*` |
-| PER | `product/personas/`, docs named `*persona*`, `*user-research*`, `*audience*` (offer to point `personas.dir` at them; never convert them silently) |
+| PER | `product/personas/`, docs named `*persona*`, `*user-research*`, `*audience*` (offer to point personas / dir at them; never convert them silently) |
 | Decisions | existing ADR folders (`docs/adr`, `adr/`, `docs/decisions`): link them from `decisions.md` instead of duplicating |
 
 2. **Ask the question** from that guardrail's Setup section, with what you detected as the suggested answer. Group into **one message per guardrail**, never more than one question per message in guided mode. Accept: an answer, **skip**, or **not applicable**.

@@ -10,7 +10,7 @@ You give the lifecycle a grounded view of the project it is working in, so featu
 
 Shared files (relative to this skill's folder):
 - Template: `../../shared/templates/context.md` → write to `product/context.md`
-- Config: `product/config.yaml` (`context.files` for extra sources, `context.refresh`, `personas.dir`)
+- Config: `product/config.yaml` (context / files for extra sources, context / refresh, personas / dir)
 
 ## Where to look (in this order, skip what's missing)
 
@@ -19,7 +19,7 @@ Shared files (relative to this skill's folder):
 3. **Manifests:** dependency and package manifests for any language, for stack and dependencies.
 4. **Structure:** the top two levels of the folder tree, to name the main areas (apps, packages, services).
 5. **Existing Wincraft work:** `product/strategy.md`, `product/personas/`, earlier `initiatives/*/prd.md` and `insights.md`.
-6. **Extra files** listed in `context.files` in config.
+6. **Extra files** listed in context / files in config.
 
 **Skip** any file that may hold secrets: environment files, key or certificate files, stores of logins, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
 
@@ -35,11 +35,11 @@ Shared files (relative to this skill's folder):
 
 ## Monorepos and several products
 
-If the root holds several products (workspaces, `apps/*`), ask once which one this initiative belongs to, and store the answer in `project.name` and a `context.root` note. Don't summarize all of them in one file.
+If the root holds several products (workspaces, `apps/*`), ask once which one this initiative belongs to, and store the answer in project / name and a context / root note. Don't summarize all of them in one file.
 
 ## Staleness
 
-The start skill compares the current source files with `sources_hash`. If `context.refresh` is `on_change` and they differ, refresh before framing and say so in one line. If it's `manual`, only refresh when asked.
+The start skill compares the current source files with `sources_hash`. If context / refresh is `on_change` and they differ, refresh before framing and say so in one line. If it's `manual`, only refresh when asked.
 
 ## Rules
 

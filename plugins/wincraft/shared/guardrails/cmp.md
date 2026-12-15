@@ -11,14 +11,14 @@ owner_role: Compliance / Legal owner
 
 **Contents**
 
-- 1\. Purpose
-- 2\. When it applies
-- 3\. Sources of truth
-- 4\. Rules
-- 5\. Review triggers
-- 6\. In the artifacts
-- 7\. Exceptions
-- 8\. Configuration
+- 1. Purpose
+- 2. When it applies
+- 3. Sources of truth
+- 4. Rules
+- 5. Review triggers
+- 6. In the artifacts
+- 7. Exceptions
+- 8. Configuration
 - Setup: references and defaults
 
 
@@ -106,12 +106,12 @@ compliance:
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
-| Markets | `compliance.markets` | Countries or regions you operate in | `[US, CA, EU]` | none |
-| Regimes | `compliance.regimes` | Laws and standards that apply | `[GDPR, CCPA, PCI_DSS, EAA]` | none |
-| Policies | `compliance.policies` | Company policies by name | `retention: docs/policies/retention.md` | none |
-| Product rules | `compliance.product_rules` | Product-specific rules | `docs/rules/prohibited-items.md` | none |
-| Sector | `compliance.sector` | Regulated sector, if any | `marketplace`, `fintech` | none |
-| Open-source policy | `compliance.open_source_policy` | Allowed licenses | `docs/policies/oss.md` | none |
+| Markets | compliance / markets | Countries or regions you operate in | `[US, CA, EU]` | none |
+| Regimes | compliance / regimes | Laws and standards that apply | `[GDPR, CCPA, PCI_DSS, EAA]` | none |
+| Policies | compliance / policies | Company policies by name | `retention: docs/policies/retention.md` | none |
+| Product rules | compliance / product_rules | Product-specific rules | `docs/rules/prohibited-items.md` | none |
+| Sector | compliance / sector | Regulated sector, if any | `marketplace`, `fintech` | none |
+| Open-source policy | compliance / open_source_policy | Allowed licenses | `docs/policies/oss.md` | none |
 
 **What Claude asks:** "Which countries do you sell in, and are there laws, industry rules, or company policies I should check against, such as privacy, payments, or rules about what can be listed? Give me what you have, or say skip."
 
