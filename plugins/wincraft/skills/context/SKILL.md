@@ -16,7 +16,7 @@ Shared files (relative to this skill's folder):
 
 1. **Agent instructions:** `CLAUDE.md`, `AGENTS.md` (root and one level down), `.claude/skills/*/SKILL.md` descriptions, `.cursorrules` and similar.
 2. **Project docs:** `README*`, `docs/`, `ARCHITECTURE*`, ADR folders (`docs/adr`, `adr/`, `docs/decisions`), `CONTRIBUTING*`.
-3. **Manifests:** `package.json`, `pyproject.toml`, `go.mod`, `Gemfile`, `pom.xml` and similar, for stack and dependencies.
+3. **Manifests:** dependency and package manifests for any language, for stack and dependencies.
 4. **Structure:** the top two levels of the folder tree, to name the main areas (apps, packages, services).
 5. **Existing Wincraft work:** `product/strategy.md`, `product/personas/`, earlier `initiatives/*/prd.md` and `insights.md`.
 6. **Extra files** listed in `context.files` in config.

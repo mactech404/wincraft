@@ -1,6 +1,6 @@
 # Wincraft v0.4.0 · Created 2026-11-27 18:19 -0500 by Damir Mustafic <mactech404@gmail.com> · MIT License · Wincraft file credit: do not copy this comment into generated documents
 # product/config.yaml
-# Project settings for the Wincraft plugin. Claude creates and maintains this file.
+# Project preferences for the Wincraft plugin. Claude creates and maintains this file.
 # You can edit it by hand, or just tell Claude what to change.
 
 project:

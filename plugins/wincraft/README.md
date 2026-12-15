@@ -14,7 +14,7 @@ No product management background needed. Claude explains each step as it goes.
 ## Contents
 
 1. [How it works with your project](#how-it-works-with-your-project)
-2. [Install and first run](#install-and-first-run)
+2. [First run](#first-run)
    - [Cost and speed: your options](#cost-and-speed-your-options)
 3. [Set up your sources](#set-up-your-sources)
 4. [Personas](#personas)
@@ -25,18 +25,17 @@ No product management background needed. Claude explains each step as it goes.
 9. [Who decides what](#who-decides-what)
 10. [Guardrails](#guardrails)
 11. [What Wincraft runs, reads and sends](#what-wincraft-runs-reads-and-sends)
-12. [Testing the plugin](#testing-the-plugin)
-13. [Status](#status)
-14. [License and credit](#license-and-credit)
+12. [Status](#status)
+13. [License and credit](#license-and-credit)
 
 ## How it works with your project
 
-Wincraft is installed once and then **runs inside whatever project folder you open in Claude Code**. It does not copy itself into your repo. It reads your project, and writes its own work into two plain-markdown folders in your repo:
+Once enabled, Wincraft **runs inside whatever project folder you open in Claude Code**. It does not copy itself into your repo. It reads your project, and writes its own work into two plain-markdown folders in your repo:
 
 ```
 your-project/
   CLAUDE.md, AGENTS.md, README, docs/   ← Wincraft READS these to learn your project
-  product/                              ← Wincraft's settings and project-level knowledge
+  product/                              ← Wincraft's preferences and project-level knowledge
   initiatives/                          ← one folder per feature or idea, with all its documents
 ```
 
@@ -46,18 +45,11 @@ your-project/
 
 It skips any file that may hold secrets (environment files, keys, certificates, credential stores) and never copies secrets into documents. It never asks you for an API key or password.
 
-Commit `product/` and `initiatives/` to git. Your team then shares the same settings, context and history.
+Commit `product/` and `initiatives/` to git. Your team then shares the same preferences, context and history.
 
-## Install and first run
+## First run
 
-In Claude Code:
-
-```
-/plugin marketplace add mactech404/wincraft
-/plugin install wincraft@wincraft
-```
-
-Then open your project folder and say what you want:
+Once Wincraft is enabled, open your project folder and say what you want:
 
 ```
 I want to add price-drop alerts for buyers watching an item.
@@ -67,17 +59,9 @@ or run `/wincraft:start`.
 
 The first time, Wincraft sets itself up without a form: it detects your product name, picks sensible defaults (you approve everything, Claude runs each stage and stops only for your decisions), tells you what it chose in one line, builds the project context, and carries on with your request. Change any default by saying so.
 
-**Using GitHub Copilot (CLI or VS Code)?** A Copilot version of the skill is in [`copilot/`](../../copilot/README.md). Copy `copilot/wincraft` into `.github/skills/` in your project.
-
-**Using ChatGPT or Codex?** See [`chatgpt/`](../../chatgpt/README.md). It is tested in Codex CLI. It also installs in the ChatGPT app from the zip on the releases page; full runs there are untested.
-
-To try it from a local copy before publishing, use `/plugin marketplace add /path/to/wincraft`.
-
 ### Cost and speed: your options
 
 Wincraft does real work (research, writing several documents), so a run uses tokens. You choose how much to spend. The table says what each option costs you in quality, so you can decide.
-
-**Optional cost guard.** Claude's plugin directory doesn't allow command hooks in listed plugins, so the spend check ships as an add-on you install yourself: [`extras/cost-guard/`](../../extras/cost-guard/README.md). When your estimated session spend passes $5 (configurable), Claude stops and asks: continue, stop here, or continue and don't ask again. The figure is an estimate (list prices, no subagent usage). Without the add-on, use Claude Code's own usage view.
 
 **Already trimmed, with no change to the documents:** guardrail specs are read only when a step needs them, Construct and Operate instructions load only when you reach those stages, and the PRD's how-to-read boilerplate is no longer copied into every PRD.
 
@@ -93,18 +77,6 @@ Wincraft does real work (research, writing several documents), so a run uses tok
 | Pick the model | Use Claude Code's `/model` | A smaller model costs less | **Can lower quality.** Research and judgment are weaker on smaller models; try it on small work first |
 | Stop at the first gate | Answer **stop** or **test first** at the Intent gate | Avoids writing the spec and plan for ideas that aren't worth building | None. This is the cheapest way to avoid wasted work |
 
-**Testing the plugin itself** (see [Testing the plugin](#testing-the-plugin))
-
-| **Option** | **How** | **Effect on cost** | **Effect on quality of the results** |
-|---|---|---|---|
-| Skip the no-plugin comparison | `--ablation none` | About half | You lose the "with vs. without" comparison. Do it once at the end |
-| Fewer runs | `--runs 1` | Proportional | One run is noisy; use 3 for a final check |
-| One case at a time | `--case <name>` | Proportional | None |
-| Spending cap | `--max-cost-usd 5` | Stops runaway cost | A run that hits the cap is incomplete |
-| Cheaper model while iterating | `--model <model>` | Lower per run | Behavior differs from the real model; confirm with a final run |
-| Fewer turns / no web tools | Lower `max_turns`, drop `WebSearch` and `WebFetch` from cases that don't test research | Lower per run | Lowers realism for those cases |
-
-As a rule of thumb: the options marked "None" are free. The model and turn-limit options trade quality for cost, so use them for quick checks, not for judging results.
 
 ## Set up your sources
 
@@ -195,7 +167,7 @@ One short chain of living documents per initiative. Each builds on the last and 
 
 ```
 product/
-  config.yaml        # settings, approvers, guardrail references (Claude maintains it; you can edit it)
+  config.yaml        # preferences, approvers, guardrail references (Claude maintains it; you can edit it)
   context.md         # one-page summary of your project, built from your own files
   strategy.md        # one-page product strategy (optional)
   personas/          # one file per persona, written by you
@@ -278,22 +250,12 @@ Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs 
 - **Reads:** files in the project you open: `CLAUDE.md`, `AGENTS.md`, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It skips files that may hold secrets (environment files, keys, certificates, credential stores). It needs no API keys, tokens or passwords and asks for none.
 - **Writes:** only inside your project, to `product/` and `initiatives/` (markdown and YAML).
 - **Network:** during discovery, Claude's own web search and page-fetch tools look up public information. Search queries use generic terms and never include your product name (if unreleased), customer names, internal numbers or unreleased plans. Wincraft has no servers and sends nothing to its author or any third party.
-- **No hooks.** Wincraft installs no hooks and runs no commands on your computer. The optional [cost guard](../../extras/cost-guard/README.md) is a separate add-on you install yourself.
-- **Does not:** change your Claude Code permission settings, install anything, or run code from your project.
-
-## Testing the plugin
-
-The plugin ships an eval suite in `plugins/wincraft/evals/`. Each case gives Claude a realistic request and a judge checks the answer, with and without the plugin, so you can see what it adds.
-
-```
-claude plugin eval plugins/wincraft --allow-tools Write WebSearch WebFetch
-```
-
-The `--scaffold` flag is only needed for two extra cases kept in [`extras/evals/`](../../extras/evals/README.md), because plugin directories don't accept the shell scripts they use. Add `--runs 1` for a cheaper pass. Evals use your Claude usage and run the plugin as you, so only run them on plugins you trust.
+- **No hooks.** Wincraft has no hooks and runs no commands on your computer.
+- **Does not:** change your Claude Code permissions, add software to your computer, or run code from your project.
 
 ## Status
 
-**Version 0.4.5.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
+**Version 0.4.6.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
 
 The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, agent-readable artifacts, and a dial for how much AI leads versus assists.
 

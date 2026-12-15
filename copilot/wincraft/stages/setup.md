@@ -37,12 +37,12 @@ For each enabled guardrail with `status: unset`, in this order: **PER, CMP, SEC,
 
    | Guardrail | Look for |
    |---|---|
-   | BR | `brand/`, `docs/brand*`, files named `*brand*`, `*voice*`, `*style-guide*`; installed skills whose name or description mentions brand |
-   | DS | token files (`tokens.*`, `theme.*`, CSS custom properties, Tailwind config), component folders (`components/ui`, `src/components`), Storybook, installed design-system skills |
+   | BR | `brand/`, `docs/brand*`, files named `*brand*`, `*voice*`, `*style-guide*`; project skills whose name or description mentions brand |
+   | DS | token files (`tokens.*`, `theme.*`, CSS custom properties, Tailwind config), component folders (`components/ui`, `src/components`), Storybook, design-system skills |
    | SEC | `SECURITY.md`, `docs/security*`; CI workflows running secret, dependency, or static-analysis scans |
    | OPS | feature-flag libraries in dependencies, monitoring SDKs (Sentry, Datadog, OpenTelemetry…), `docs/runbooks` |
    | A11Y | axe, pa11y, Lighthouse, or eslint-plugin-jsx-a11y in dependencies or CI |
-   | CMP | privacy policy or terms pages, `docs/policies`, currency or locale settings that hint at markets |
+   | CMP | privacy policy or terms pages, `docs/policies`, currency or locale options that hint at markets |
    | AI | AI SDKs in dependencies (Anthropic, OpenAI, etc.), `docs/ai*` |
 | PER | `product/personas/`, docs named `*persona*`, `*user-research*`, `*audience*` (offer to point `personas.dir` at them; never convert them silently) |
 | Decisions | existing ADR folders (`docs/adr`, `adr/`, `docs/decisions`): link them from `decisions.md` instead of duplicating |

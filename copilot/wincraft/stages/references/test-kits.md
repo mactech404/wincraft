@@ -71,7 +71,7 @@ Set **pass** and **fail** thresholds before running any test, and write them in 
 
 ## 6. Pricing conversations
 
-**Explain it:** "Short conversations to learn what people pay now and what this would be worth to them, without asking 'would you pay $X?'"
+**Explain it:** "Short conversations to learn what people pay now and what this would be worth to them, without asking 'would you pay this price?'"
 
 **Produce:** `pricing-guide.md`: questions about current spend, budget owner, what they'd stop paying for; a simple price-range probe (too cheap to trust / a bargain / getting expensive / too expensive); thresholds.
 
