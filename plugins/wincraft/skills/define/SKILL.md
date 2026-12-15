@@ -28,7 +28,7 @@ If invoked directly with no initiative, create one first, briefly, following the
 
 ## Steps
 
-1. **Write the Intent summary last but keep it first.** After drafting, fill the YAML block at the top of the PRD: problem, for whom, outcome, success metric, one line per requirement, non-goals, constraints, open risks, and what broader initiative or experience it's part of. Keep it in sync whenever the PRD changes; it's what agents load to write the spec.
+1. **Write the Intent summary last but keep it first.** After drafting, fill the YAML block at the top of the PRD: problem, for whom, outcome, success metric, one line per requirement, non-goals, constraints, open risks, and what broader initiative or experience it's part of. Keep it in sync whenever the PRD changes; it's what assistants load to write the spec.
 2. **Fill from upstream.** §1 from the strategy fit in `discovery.md` §0.1, §2 and the assumptions table from discovery §2–3, §3 success metric from discovery §1. Keep IDs (P#, A#) identical to discovery.
 3. **Draft the rest.**
    - Requirements: usually 3 to 8. Each observable, testable, and with a "Traces to" P# or A# (INT-13, INT-14), and a **Persona** column naming the persona ID it is intended for. If no persona files exist, write "unspecified"; never invent one (PER-02, PER-03). Fill `personas` in the Intent summary and the "Guardrails: personas" line (PER-04). Number R1, R2… (for amendments, continue from the existing PRD's numbers).
@@ -49,7 +49,7 @@ Before drafting, one sentence: "Now I'll write the PRD: the document that says w
 
 ## Keeping it alive
 
-The PRD is the source of truth for intent, for people and agents. When something changes later (a spec delta in Construct, an insight in Operate, a decision that supersedes an earlier one), update `prd.md` as a new version and note it in §10 Decisions. Don't let it drift from what's actually built.
+The PRD is the source of truth for intent, for people and assistants. When something changes later (a spec delta in Construct, an insight in Operate, a decision that supersedes an earlier one), update `prd.md` as a new version and note it in §10 Decisions. Don't let it drift from what's actually built.
 
 ## Building it together
 

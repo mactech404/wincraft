@@ -7,7 +7,7 @@
 
 Goal: approved intent turned into tested, reviewed code.
 
-0. **Repository readiness:** check that tests, lint, and type checks run, and that an assistant guidance file (`CLAUDE.md` or `AGENTS.md`) exists and points to `product/` and `initiatives/`. Fix small gaps; flag bigger ones. Record the result in `tasks.md`.
+0. **Repository readiness:** check that tests, lint, and type checks run, and that an AI guidance file exists and points to `product/` and `initiatives/`. Fix small gaps; flag bigger ones. Record the result in `tasks.md`.
 1. **Break it down:** write `tasks.md` from `spec.md` and `plan.md`: small, verifiable tasks, each traced to a story and acceptance criterion, ordered by dependency, with parallel work marked.
 2. **Build:** normal engineering, task by task, in small PRs that reference task and requirement IDs. Generate tests from acceptance criteria. Follow project conventions, the design system, and the spec. Update task status and PR links in `tasks.md`.
 3. **Test and evaluate:** run tests and any AI evals. Map results to requirements in `tasks.md`.

@@ -110,7 +110,7 @@ design_system:
 
 ## Setup: references and defaults
 
-*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Setting up guardrail references" in `README.md` in this folder for how setup works.*
+*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|

@@ -26,7 +26,7 @@ sources:
 ## Repository readiness *(check before the first task)*
 
 - [ ] Tests, lint, and type checks run locally and in CI
-- [ ] Assistant guidance file exists (`CLAUDE.md` or `AGENTS.md`) and points to `product/` and `initiatives/`
+- [ ] An AI guidance file exists and points to `product/` and `initiatives/`
 - [ ] Branch and PR conventions known
 
 ## Ship readiness (production readiness review)

@@ -23,7 +23,7 @@ sources: []                 # files this summary was built from
 [Stack, key services, data stores, conventions that new work must follow.] — *source: [file]*
 
 ## Rules and conventions
-[Instructions from `CLAUDE.md` / `AGENTS.md`, ADRs, contribution rules that bound new features.]
+[Instructions from the AI guidance files, ADRs, contribution rules that bound new features.]
 
 ## Personas
 [IDs and names found in `product/personas/`, or "none defined".]

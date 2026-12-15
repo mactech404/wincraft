@@ -44,7 +44,7 @@ personas_used: []                     # persona IDs from product/personas/, or [
 
 ## Intent summary
 
-*The agent-readable core of this PRD, kept short so it can be loaded on its own when writing the spec (the role an `intent.md` plays). The define skill keeps it in sync with the sections below.*
+*The assistant-readable core of this PRD, kept short so it can be loaded on its own when writing the spec (the role an `intent.md` plays). The define skill keeps it in sync with the sections below.*
 
 ```yaml
 problem: ""            # P1 in one sentence
@@ -250,4 +250,4 @@ personas: []           # persona IDs this serves, or "(none defined)" / "not app
 - [ ] Open questions that block the technical design are resolved or have an owner.
 - [ ] `Guardrails.md` checks pass: no open Blocks, and every open Warn is listed for the approver.
 
-**Principle:** *Only add content that helps a person decide or helps an agent build. Everything else is theater.*
+**Principle:** *Only add content that helps a person decide or helps an assistant build. Everything else is theater.*

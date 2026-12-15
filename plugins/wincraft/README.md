@@ -34,16 +34,16 @@ Once enabled, Wincraft **runs inside whatever project folder you open in Claude 
 
 ```
 your-project/
-  CLAUDE.md, AGENTS.md, README, docs/   ← Wincraft READS these to learn your project
+  AI guidance files, README, docs/   ← Wincraft READS these to learn your project
   product/                              ← Wincraft's preferences and project-level knowledge
   initiatives/                          ← one folder per feature or idea, with all its documents
 ```
 
-**For best results, start Wincraft from inside your project.** Open your project folder first (in Claude Code, Copilot, Codex, or a ChatGPT project that has your files) so Wincraft can see `CLAUDE.md`, `AGENTS.md`, your README and `docs/`. Without them it still works, but it starts from the idea alone and your answers will be more generic.
+**For best results, start Wincraft from inside your project.** Open your project folder first (in Claude Code, Copilot, Codex, or a ChatGPT project that has your files) so Wincraft can see your project's AI guidance files, your README and `docs/`. Without them it still works, but it starts from the idea alone and your answers will be more generic.
 
-**Context first.** The first time it runs, and again whenever those files change, Wincraft scans your project root for agent-instruction files (`CLAUDE.md`, `AGENTS.md`), your README, `docs/`, architecture decision records, package files and project skills. It writes a one-page summary to `product/context.md`: what the product is, what already exists, how it's built, and the rules new work must follow. Every line cites the file it came from, and gaps ("no architecture doc found") are stated plainly. New features and PRDs are framed against this summary, so Wincraft spots overlap with what you already have and respects your conventions. You can correct `product/context.md` by hand, and your edits are kept.
+**Context first.** The first time it runs, and again whenever those files change, Wincraft scans your project root for AI guidance files (the files that tell an AI assistant how to work in your repo), your README, `docs/`, architecture decision records, package files and project skills. It writes a one-page summary to `product/context.md`: what the product is, what already exists, how it's built, and the rules new work must follow. Every line cites the file it came from, and gaps ("no architecture doc found") are stated plainly. New features and PRDs are framed against this summary, so Wincraft spots overlap with what you already have and respects your conventions. You can correct `product/context.md` by hand, and your edits are kept.
 
-It skips any file that may hold secrets (environment files, keys, certificates, credential stores) and never copies secrets into documents. It never asks you for an API key or password.
+It skips any file that may hold secrets (environment files, keys, certificates, stores of logins) and never copies secrets into documents. It never asks you for an API key or password.
 
 Commit `product/` and `initiatives/` to git. Your team then shares the same preferences, context and history.
 
@@ -71,7 +71,7 @@ Wincraft does real work (research, writing several documents), so a run uses tok
 |---|---|---|---|
 | Keep requests small | Say "XS" or "S" changes plainly ("a copy fix", "add a field"). Wincraft sizes work and skips what it doesn't need | Large saving on small work | None. Small work doesn't need deep discovery |
 | Provide your own evidence | Put research, tickets and data in `product/evidence/` | Fewer web searches | Usually better: your customers' evidence beats outside research |
-| Provide context and personas once | `CLAUDE.md`/`AGENTS.md`, `product/personas/` | Fewer clarifying questions and less re-reading | Better fit to your project |
+| Provide context and personas once | AI guidance files, `product/personas/` | Fewer clarifying questions and less re-reading | Better fit to your project |
 | Expert mode | Say "switch to expert mode" | Fewer explanatory words | None on the documents; shorter explanations |
 | Skip optional setup | Skip guardrails you don't need ("skip"); they're noted as not checked | Saves guardrail reading and review | Those checks don't run, and each document says so |
 | Pick the model | Use Claude Code's `/model` | A smaller model costs less | **Can lower quality.** Research and judgment are weaker on smaller models; try it on small work first |
@@ -84,7 +84,7 @@ Wincraft works with nothing but your request. It gets better the more of your ow
 
 | **Source** | **Where to put it** | **What it feeds** |
 |---|---|---|
-| Agent instructions | `CLAUDE.md` or `AGENTS.md` in the project root | Project context: what the project is, its rules and conventions |
+| AI guidance files | The files in your project root that tell an AI assistant how to work in your repo | Project context: what the project is, its rules and conventions |
 | Project docs | `README`, `docs/`, ADR folders | Project context and overlap checks |
 | **Personas** | `product/personas/*.md`, one file per persona | Who every feature is for ([details](#personas)) |
 | Product strategy | `product/strategy.md` (Claude can draft one for you to correct) | Strategy fit check for new capabilities |
@@ -163,7 +163,7 @@ Prefer to lead each step yourself? Say "switch to assisted mode" and Claude paus
 
 ## The outputs and how to use them
 
-One short chain of living documents per initiative. Each builds on the last and gets **updated, not replaced**, when things change. They are plain markdown in your repo, readable by people and agents, and version history is git.
+One short chain of living documents per initiative. Each builds on the last and gets **updated, not replaced**, when things change. They are plain markdown in your repo, readable by people and assistants, and version history is git.
 
 ```
 product/
@@ -247,17 +247,17 @@ Details: [`plugins/wincraft/shared/guardrails/README.md`](plugins/wincraft/share
 
 Wincraft is mostly instructions (skills and templates) for Claude. Nothing runs in the background. Everything it does is listed here.
 
-- **Reads:** files in the project you open: `CLAUDE.md`, `AGENTS.md`, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It skips files that may hold secrets (environment files, keys, certificates, credential stores). It needs no API keys, tokens or passwords and asks for none.
+- **Reads:** files in the project you open: AI guidance files, README, `docs/`, package files, ADRs, `product/` and `initiatives/`. It skips files that may hold secrets (environment files, keys, certificates, stores of logins). It needs no API keys, tokens or passwords and asks for none.
 - **Writes:** only inside your project, to `product/` and `initiatives/` (markdown and YAML).
 - **Network:** during discovery, Claude's own web search and page-fetch tools look up public information. Search queries use generic terms and never include your product name (if unreleased), customer names, internal numbers or unreleased plans. Wincraft has no servers and sends nothing to its author or any third party.
-- **No hooks.** Wincraft has no hooks and runs no commands on your computer.
+- **Nothing runs in the background.** Wincraft runs no commands on your computer.
 - **Does not:** change your Claude Code permissions, add software to your computer, or run code from your project.
 
 ## Status
 
-**Version 0.4.6.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
+**Version 0.4.7.** Ideate (project context, framing, strategy fit, discovery, PRD, spec) is complete, and every output now names the persona it is for. Construct and Operate run in a lighter form and will be expanded.
 
-The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, agent-readable artifacts, and a dial for how much AI leads versus assists.
+The lifecycle model borrows from AI-enabled product development practice: three continuous stages (Ideate, Construct, Operate), a chain of living, assistant-readable artifacts, and a dial for how much AI leads versus assists.
 
 ## License and credit
 

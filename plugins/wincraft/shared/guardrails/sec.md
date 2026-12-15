@@ -48,7 +48,7 @@ Protect customer data, the product, and the company. It covers two things: what 
 |---|---|---|---|---|
 | SEC-01 🔒 | Nothing classified Internal or above (product plans, customer names, revenue, unreleased features) goes into web searches or other external services. External research uses generic terms. | Block | discovery, all skills | Every external call |
 | SEC-02 🔒 | Personal data in interview notes, transcripts, support tickets, or analytics exports is removed or pseudonymized before it is saved to the initiative folder. | Block | discovery, operate | On import |
-| SEC-03 🔒 | No secrets, credentials, tokens, or keys in any artifact, prompt file, or commit. | Block | all skills | Every write |
+| SEC-03 🔒 | No secrets, passwords, tokens, or keys in any artifact, prompt file, or commit. | Block | all skills | Every write |
 | SEC-04 🔒 | Claude acts with the least access needed and asks before any destructive action (deleting data, changing production, rotating keys, changing permissions). | Block | all skills | Every action |
 | SEC-05 | Only approved integrations and connectors are used to reach company systems. | Block | start | Every integration |
 
@@ -96,20 +96,20 @@ security:
   status: configured          # configured | skipped | not_applicable (maintained by the skills)
   policy: ""                         # path or URL
   data_classes: [Public, Internal, Confidential, Restricted]
-  restricted_data: [personal, payment, health, credentials]
+  restricted_data: [personal, payment, health, logins]
   ci_checks: [secret_scan, dependency_scan, sast]
   vendor_review_required: true
 ```
 
 ## Setup: references and defaults
 
-*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Setting up guardrail references" in `README.md` in this folder for how setup works.*
+*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
 | Security policy | `security.policy` | Path or URL to the company policy | `docs/security/policy.md` | none |
 | Data classes | `security.data_classes` | Your classification levels | `[Public, Internal, Confidential, Restricted]` | Those four |
-| Restricted data | `security.restricted_data` | Data types that always trigger review | `[personal, payment, health, credentials]` | Those four |
+| Restricted data | `security.restricted_data` | Data types that always trigger review | `[personal, payment, health, logins]` | Those four |
 | CI checks | `security.ci_checks` | Security checks that must pass | `[secret_scan, dependency_scan, sast]` | Whatever Claude finds in the CI config |
 | Vendor review | `security.vendor_review_required` | Whether new vendors need review | `true` | `true` |
 

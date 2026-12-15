@@ -18,7 +18,7 @@ guardrails_not_configured: []
 
 # Spec: [Initiative title]
 
-*What the solution must do, and why, precise enough for an agent to build and test against. Written from the approved `prd.md` (its Intent summary) and the prototype. How it's built lives in `plan.md`. The PRD owner confirms this spec meets the intent before build starts. Living: production changes come back here as spec deltas (§6).*
+*What the solution must do, and why, precise enough for an assistant to build and test against. Written from the approved `prd.md` (its Intent summary) and the prototype. How it's built lives in `plan.md`. The PRD owner confirms this spec meets the intent before build starts. Living: production changes come back here as spec deltas (§6).*
 
 ## 1. Summary
 

@@ -27,13 +27,13 @@ Run this when `product/config.yaml` doesn't exist. Goal: get to the person's ide
    Ask a setup question only when you can't proceed without the answer, never more than **one**, and never about the code location, product description, or approvers on a first run. Never ask the person the questions you can answer yourself.
 
 4. Write the config. Set `approvers.default` to the approver and `project.autonomy` to `led` or `assisted`. Create `product/strategy.md` from the template only if the person wants to; otherwise the strategy check offers to draft it later.
-5. **Assistant guidance file.** If the repo has `CLAUDE.md` or `AGENTS.md`, add (with permission, shown as a diff) two lines pointing agents to `product/` and `initiatives/`. If it has neither, offer to create a short `CLAUDE.md` with that pointer. Don't block on it.
+5. **Assistant guidance file.** If the repo has an AI guidance file (the file that tells AI assistants how to work in the repo), add (with permission, shown as a diff) two lines pointing assistants to `product/` and `initiatives/`. If it has none, offer to create a short one with that pointer. Don't block on it.
 6. **Context.** Run the context skill (`../context/SKILL.md`) to build `product/context.md` from the project's files. Don't ask the person anything for it.
 7. Return to the start skill and continue with the person's request.
 
 ## Full guardrail setup
 
-Run when the person asks ("set up guardrails", "set everything up"), or offer it once after the first initiative is framed: "Want to spend 3 minutes setting up guardrails (brand, design system, security, compliance…)? Or skip and I'll ask when each one matters."
+Run when the person asks ("set up guardrails", "set everything up"), or offer it once after the first initiative is framed: "Want to spend 3 minutes configuring guardrails (brand, design system, security, compliance…)? Or skip and I'll ask when each one matters."
 
 For each enabled guardrail with `status: unset`, in this order: **PER, CMP, SEC, BR, DS, A11Y, OPS, AI** (INT and LEAN need no setup). For **PER**, never create persona content: tell the person to add one markdown file per persona in `product/personas/`, offer the blank template (`../../shared/templates/persona.md`), and record `skipped` if they decline:
 
@@ -66,7 +66,7 @@ The person can say things like "our design system is in packages/ui" or "add Sam
 ## Rules
 
 - Never invent a reference. If unsure whether a file is the brand guide, ask.
-- Never put secrets, tokens, or credentials in the config.
+- Never put secrets, tokens, or passwords in the config.
 - Emails are optional. Names are enough.
 - INT and SEC can't be disabled; tell the person if they try, and why, in one sentence.
 - A11Y defaults to WCAG 2.2 AA and stays on unless the project has no user-facing content.

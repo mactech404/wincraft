@@ -17,7 +17,7 @@ applies_to: all Wincraft skills, all initiatives
 - Part B: System guardrails
   - Where each guardrail is checked
   - How guardrails show up in artifacts
-  - Setting up guardrail references
+  - Adding guardrail references
   - Project configuration (shared section)
 
 
@@ -129,7 +129,7 @@ applies_to: all Wincraft skills, all initiatives
 - **Front matter.** Each artifact records `guardrails_checked: [date]`, `open_flags: [IDs]`, and `reviews_required: [codes]`.
 - **Decisions log.** Every exception and accepted risk is logged with the rule ID, who accepted it, and why.
 
-## Setting up guardrail references
+## Adding guardrail references
 
 *Most guardrails need project references to check against: a brand guide, a design system, a security policy, the markets you sell in. The skills never guess these. Each spec ends with a **Setup** section listing what it needs, the defaults, and what happens when nothing is set.*
 

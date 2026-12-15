@@ -58,7 +58,7 @@ security:
   status: unset
   policy: ""
   data_classes: [Public, Internal, Confidential, Restricted]
-  restricted_data: [personal, payment, health, credentials]
+  restricted_data: [personal, payment, health, logins]
   ci_checks: []
   vendor_review_required: true
 
@@ -99,7 +99,7 @@ personas:
   dir: product/personas/       # one markdown file per persona; Wincraft never invents them
 
 context:
-  files: []                    # extra files to read for project context, besides CLAUDE.md, AGENTS.md, README and docs/
+  files: []                    # extra files to read for project context, besides AI guidance files, README and docs/
   refresh: on_change           # on_change | manual
 
 cost:

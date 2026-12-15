@@ -35,7 +35,7 @@ GATES: Intent, then Plan               GATE: Ship                   GATE: Outcom
 | Artifact | Stage | What it holds |
 |---|---|---|
 | `discovery.md` | Ideate | The request, framing, strategy fit, assumptions, evidence, tests, solution options |
-| `prd.md` | Ideate | **Product intent**: what we're building, for whom, how we'll know it worked. The source of truth. Starts with a short **Intent summary** that agents load on its own. |
+| `prd.md` | Ideate | **Product intent**: what we're building, for whom, how we'll know it worked. The source of truth. Starts with a short **Intent summary** that assistants load on its own. |
 | `discovery-kit/prototype/` | Ideate | The prototype, evolved alongside the PRD (when there's UI) |
 | `spec.md` | Ideate | **What** the solution must do and why: user stories, acceptance criteria, behavior. Product confirms it meets intent. |
 | `plan.md` | Ideate | **How** it's built: architecture, data, file changes, APIs, sequencing. Engineering refines it. |
@@ -44,7 +44,7 @@ GATES: Intent, then Plan               GATE: Ship                   GATE: Outcom
 | `decisions.md` | Always | Decision records (gates, key design decisions, architecture decisions): what, who, when, why, and what it replaces |
 | `state.yaml` | Always | Where things stand, and cycle-time metrics |
 
-Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.md`. Context also comes from the repo's own docs and its assistant guidance file (`CLAUDE.md` / `AGENTS.md`).
+Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.md`. Context also comes from the repo's own docs and its AI guidance files.
 
 ## 2. Every time you're invoked
 
@@ -84,7 +84,7 @@ Goal: a clear, evidence-backed intent and an executable plan. Three steps, loopi
 1. **Create the initiative:** ID `YYYY-MM-<short-kebab-name>`. Create `initiatives/<id>/` with `state.yaml`, `decisions.md`, and `discovery.md` from the templates.
 2. **Frame it:** who has what problem, and what outcome we want. If one of those is genuinely unclear, ask once with your best guess as the default. Don't interrogate.
 3. **Missing code is not a blocker for Ideate.** If the folder has no code, say so in one line and carry on: frame, size, discover and write the PRD from the request. Only ask where the code lives when Construct needs it.
-3b. **Check what exists:** `product/context.md` (what the project already has, its stack and rules), the persona files in `product/personas/` (see `shared/guardrails/per.md`; never invent personas, and if there are none say "Personas: none defined" once and carry on), `product/`, earlier initiatives' `insights.md` and PRDs, and the project's own knowledge: `CLAUDE.md`, `AGENTS.md`, `docs/`, and any project skills in `.claude/skills/` (read their descriptions and open the ones that match the domain). Look for features that **partly** solve the problem, not just exact duplicates (e.g., a daily digest when the request is instant alerts). If it duplicates an open initiative, say so and offer to merge.
+3b. **Check what exists:** `product/context.md` (what the project already has, its stack and rules), the persona files in `product/personas/` (see `shared/guardrails/per.md`; never invent personas, and if there are none say "Personas: none defined" once and carry on), `product/`, earlier initiatives' `insights.md` and PRDs, and the project's own knowledge: AI guidance files, `docs/`, and any project skills in `.claude/skills/` (read their descriptions and open the ones that match the domain). Look for features that **partly** solve the problem, not just exact duplicates (e.g., a daily digest when the request is instant alerts). If it duplicates an open initiative, say so and offer to merge.
 4. **Size it.** Size sets how deep Ideate goes; every initiative goes through the same three stages.
 
    | Size | Looks like | Ideate depth |
@@ -113,7 +113,7 @@ For XS changes, the Intent gate can be a one-line confirmation.
 
 If `sdd_skill` is set in config, invoke that skill with the approved `prd.md` and map its output onto `spec.md` and `plan.md`.
 
-The clearer these are, the more of the build can be safely handed to agents, so don't rush them.
+The clearer these are, the more of the build can be safely handed to assistants, so don't rush them.
 
 Present the **Plan gate**: *Does the spec meet the intent, and is the plan the right way to build it?* Approvers: PRD owner confirms the spec meets intent, Engineering lead approves the plan, Product Designer approves the experience if there's UI (from config). One message, each approver named; the gate passes when all have approved.
 

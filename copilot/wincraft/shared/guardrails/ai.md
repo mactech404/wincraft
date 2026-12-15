@@ -16,7 +16,7 @@ Two jobs. First, keep the **workflow's** own use of AI safe and transparent. Sec
 ## 2. When it applies
 
 - **Workflow rules (AI-01 to AI-04):** always.
-- **Product rules (AI-05 onward):** when any requirement uses a model, an agent, or automated decision-making.
+- **Product rules (AI-05 onward):** when any requirement uses a model, an assistant, or automated decision-making.
 
 ## 3. Sources of truth
 
@@ -75,7 +75,7 @@ ai:
 
 ## Setup: references and defaults
 
-*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Setting up guardrail references" in `README.md` in this folder for how setup works.*
+*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|

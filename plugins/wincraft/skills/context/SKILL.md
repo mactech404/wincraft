@@ -1,6 +1,6 @@
 ---
 name: context
-description: 'Builds and refreshes product/context.md, a one-page summary of the project (what it is, what exists, how it is built, rules to follow) from the project root, CLAUDE.md, AGENTS.md, README, docs and project skills, so new features and PRDs fit the real project. Use on first run in a project, when someone says "learn the project", "refresh context", "what do you know about this project", or when the start skill finds product/context.md missing or stale.'
+description: 'Builds and refreshes product/context.md, a one-page summary of the project (what it is, what exists, how it is built, rules to follow) from the project root, AI guidance files, README, docs and project skills, so new features and PRDs fit the real project. Use on first run in a project, when someone says "learn the project", "refresh context", "what do you know about this project", or when the start skill finds product/context.md missing or stale.'
 ---
 <!-- Wincraft v0.4.0 · Created 2026-11-27 20:48 -0500 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
 
@@ -14,14 +14,14 @@ Shared files (relative to this skill's folder):
 
 ## Where to look (in this order, skip what's missing)
 
-1. **Agent instructions:** `CLAUDE.md`, `AGENTS.md` (root and one level down), `.claude/skills/*/SKILL.md` descriptions, `.cursorrules` and similar.
+1. **AI guidance files:** the files that tell AI assistants how to work in the repo (project root and one level down), project skill descriptions, editor rule files and similar.
 2. **Project docs:** `README*`, `docs/`, `ARCHITECTURE*`, ADR folders (`docs/adr`, `adr/`, `docs/decisions`), `CONTRIBUTING*`.
 3. **Manifests:** dependency and package manifests for any language, for stack and dependencies.
 4. **Structure:** the top two levels of the folder tree, to name the main areas (apps, packages, services).
 5. **Existing Wincraft work:** `product/strategy.md`, `product/personas/`, earlier `initiatives/*/prd.md` and `insights.md`.
 6. **Extra files** listed in `context.files` in config.
 
-**Skip** any file that may hold secrets: environment files, key or certificate files, credential stores, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
+**Skip** any file that may hold secrets: environment files, key or certificate files, stores of logins, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
 
 ## Steps
 

@@ -10,14 +10,14 @@ Shared files (relative to the stages folder):
 
 ## Where to look (in this order, skip what's missing)
 
-1. **Agent instructions:** `CLAUDE.md`, `AGENTS.md` (root and one level down), `.claude/skills/*/SKILL.md` descriptions, `.cursorrules` and similar.
+1. **AI guidance files:** the files that tell AI assistants how to work in the repo (project root and one level down), project skill descriptions, editor rule files and similar.
 2. **Project docs:** `README*`, `docs/`, `ARCHITECTURE*`, ADR folders (`docs/adr`, `adr/`, `docs/decisions`), `CONTRIBUTING*`.
 3. **Manifests:** dependency and package manifests for any language, for stack and dependencies.
 4. **Structure:** the top two levels of the folder tree, to name the main areas (apps, packages, services).
 5. **Existing Wincraft work:** `product/strategy.md`, `product/personas/`, earlier `initiatives/*/prd.md` and `insights.md`.
 6. **Extra files** listed in `context.files` in config.
 
-**Skip** any file that may hold secrets: environment files, key or certificate files, credential stores, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
+**Skip** any file that may hold secrets: environment files, key or certificate files, stores of logins, or anything in `.gitignore` that looks like a secret. If a file contains secrets, don't copy any of it (SEC-02).
 
 ## Steps
 
