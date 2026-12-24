@@ -150,7 +150,7 @@ personas: []           # persona IDs this serves, or "(none defined)" / "not app
 
 | **ID** | **Requirement** | **Persona** | **Traces to** | **Acceptance criteria / AI evals (go / no-go)** |
 |---|---|---|---|---|
-| **R1** | *[What must be true for the experience or system]* | *[P-01, or "unspecified"]* | *[P1, A2]* | *[Observable condition, threshold, or eval]* |
+| **R1** | *[What must be true for the experience or system]* | *[P-01, or "unspecified"]* | *[P1, A2]* | *[Observable condition, threshold, or evaluation]* |
 | **R2** | *[ ]* | *[ ]* | *[ ]* | *[ ]* |
 | **R3** | *[ ]* | *[ ]* | *[ ]* | *[ ]* |
 
@@ -209,7 +209,7 @@ personas: []           # persona IDs this serves, or "(none defined)" / "not app
 
 | **ID** | **Assumption tested** | **What we'll change** | **Metric and win threshold** | **Method + audience** | **If it fails** |
 |---|---|---|---|---|---|
-| **T1** | *[A#]* | *[e.g., placement, default, price, copy, workflow step]* | *[Section 3 metric + how much movement counts as a win]* | *[A/B, prototype, pilot, usability, pre/post, shadow, eval + who]* | *[Rethink, cut scope, or stop]* |
+| **T1** | *[A#]* | *[e.g., placement, default, price, copy, workflow step]* | *[Section 3 metric + how much movement counts as a win]* | *[A/B, prototype, pilot, usability, pre/post, shadow, evaluation + who]* | *[Rethink, cut scope, or stop]* |
 
 ## 8. Risks & Open Questions
 
