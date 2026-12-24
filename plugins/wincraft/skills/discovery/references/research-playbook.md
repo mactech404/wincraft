@@ -33,7 +33,7 @@ How to research a riskiest assumption from public sources. Aim for 3 to 8 good s
 Each finding in `discovery.md` §3:
 
 ```
-- <What it shows, in one sentence> · **External signal** · [<Source title>](<url>) (<publisher>, <date published if known>; found <YYYY-MM-DD>)
+- <What it shows, in one sentence> · **External signal** · <Source title>, <link> (<publisher>, <date published if known>; found <YYYY-MM-DD>)
 ```
 
 For counts or sizes, show the method:
