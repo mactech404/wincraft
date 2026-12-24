@@ -65,13 +65,12 @@ PRD §3 Accuracy metrics and §4 AI evals; `plan.md`: model, prompt, fallback, a
 
 ## 7. Configuration
 
-```yaml
-ai:
-  status: configured          # configured | skipped | not_applicable (maintained by the skills)
-  policy: ""                  # path or URL to the AI use policy
-  approved_models: []
-  evals: evals/
-```
+Add an ai section to the product config with these keys:
+
+- status: configured, skipped, or not applicable (maintained by the skills)
+- policy: the location of the AI use policy (a file or a link), empty if none
+- approved_models: the list of allowed models, empty if none
+- evals: the folder where AI feature evals live, evals by default
 
 ## Setup: references and defaults
 
