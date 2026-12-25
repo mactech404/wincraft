@@ -7,7 +7,15 @@ The same lean product workflow as the Claude plugin, packaged as a single [agent
 
 ## Install
 
-Copy the folder into your project:
+Straight from GitHub, with the GitHub CLI (version 2.90 or later). Run it in your project folder:
+
+```bash
+gh skill install mactech404/wincraft wincraft
+```
+
+This installs the latest release into `.agents/skills/`. Run `gh skill update` later to get new versions.
+
+Or copy the folder into your project:
 
 ```bash
 mkdir -p .github/skills

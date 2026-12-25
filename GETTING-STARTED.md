@@ -81,7 +81,15 @@ You can also upload the zip `wincraft-skill-chatgpt-<version>.zip` from the [rel
 
 ### GitHub Copilot
 
-Copy the folder `copilot/wincraft` from this repository into `.github/skills/` in your project.
+Install straight from this repository with the GitHub CLI (version 2.90 or later). Run this in your project folder:
+
+```
+gh skill install mactech404/wincraft wincraft
+```
+
+It downloads the latest release of Wincraft from GitHub into `.agents/skills/` in your project, where Copilot looks for skills. Later, run `gh skill update` to get new versions.
+
+No GitHub CLI? Copy the folder `copilot/wincraft` from this repository into `.github/skills/` in your project.
 
 **Check it worked:** open your tool's plugin or skill list and confirm Wincraft is installed and turned on. Then start a new session so it is loaded.
 
