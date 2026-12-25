@@ -1,4 +1,4 @@
-<!-- Wincraft v0.4.17 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand. -->
+<!-- Wincraft v0.4.18 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand. -->
 # Getting started with Wincraft
 
 This guide takes you from nothing to your first finished piece of work. Follow the steps in order. Each one says what to do, what Wincraft does, and what you get.
@@ -13,6 +13,8 @@ This guide takes you from nothing to your first finished piece of work. Follow t
 ## Step 1. Prepare your project (5 to 15 minutes, all optional)
 
 **Open your project folder first.** Wincraft reads your project to learn what already exists. Without your files it still works, but it starts from your idea alone and its answers are more generic.
+
+**The first time Wincraft runs in it, it creates a `product/` folder, and all of its files go there.** The `product/` paths in the table below all live in that folder.
 
 Everything below is optional. For each item, the table says what happens if you skip it.
 

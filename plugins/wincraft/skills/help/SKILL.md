@@ -2,7 +2,7 @@
 name: help
 description: 'Shows the Wincraft getting started guide: what to prepare, the steps from idea to results, what happens at each decision point, and what to say. Use when someone types help, asks how to use or get started with Wincraft, asks what Wincraft needs from them, or asks what the steps are.'
 ---
-<!-- Wincraft v0.4.17 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
+<!-- Wincraft v0.4.18 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
 
 # Getting started guide
 

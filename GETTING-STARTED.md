@@ -1,4 +1,4 @@
-<!-- Wincraft v0.4.16 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
+<!-- Wincraft v0.4.18 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
 # Getting started with Wincraft
 
 This guide takes you from nothing to your first finished piece of work. Follow the steps in order. Each one says what to do, what Wincraft does, and what you get.
@@ -13,7 +13,7 @@ This guide takes you from nothing to your first finished piece of work. Follow t
 
 Pick the tool you use.
 
-### Claude (from the plugin directory)
+### Claude and Claude Duet (from the plugin directory)
 
 The simplest way. Open the [Wincraft page in the Claude plugin directory](https://claude.ai/customize/plugins/id/35bff630-bfe2-437b-8b91-33bf247f952f%40anthropic-plugin-directory) and add the plugin to your account. Then open your project and start a new session so Wincraft is loaded.
 
@@ -53,6 +53,8 @@ Copy the folder `copilot/wincraft` from this repository into `.github/skills/` i
 ## Step 2. Prepare your project (5 to 15 minutes, all optional)
 
 **Open your project folder first.** Wincraft reads your project to learn what already exists. Without your files it still works, but it starts from your idea alone and its answers are more generic.
+
+**Then start Wincraft in that folder:** type `@wincraft` in ChatGPT, `$wincraft` in Codex, or `/wincraft:start` in Claude Code. In Claude and GitHub Copilot you can also just say what you want to build. The first time it runs, Wincraft creates a `product/` folder, and all of its files go there. The `product/` paths in the table below all live in that folder.
 
 Everything below is optional. For each item, the table says what happens if you skip it.
 
