@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Wincraft v0.4.18 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License
+# Wincraft v0.4.19 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License
 """Builds three things from GETTING-STARTED.md at the repo root (the one file to edit):
   README.md                                        the front page of the GitHub repository
   docs/index.html                                  the web page
@@ -39,10 +39,14 @@ body = body.replace("In Claude Code you can also run `/wincraft:start`.", "")
 body = body.replace("**Then start Wincraft in that folder:** type `@wincraft` in ChatGPT, `$wincraft` in Codex, or `/wincraft:start` in Claude Code. In Claude and GitHub Copilot you can also just say what you want to build. The first time it runs, Wincraft creates a `product/` folder, and all of its files go there.",
                     "**The first time Wincraft runs in it, it creates a `product/` folder, and all of its files go there.**")
 body = body.replace("step 2", "step 1")
+def _quote_fences(mo):
+    return "\n".join(("> " + l).rstrip() for l in mo.group(1).split("\n")) + "\n"
+body = re.sub(r"^```[^\n]*\n(.*?)^```\n", _quote_fences, body, flags=re.S | re.M)
+body = body.replace("| `product/config.yaml` |", "| The settings file in `product/` |").replace("`product/config.yaml`", "the settings file in `product/`")
 body = re.sub(r"\n\nFound a bug or have a question\?.*$", "\n", body, flags=re.S)
 out = ROOT / "plugins/wincraft/shared/help/getting-started.md"
 out.write_text(f"<!-- Wincraft v{VERSION} · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand. -->\n" + body.strip() + "\n")
-bad = re.findall(r"(?i)\binstall\w*|npm|@wincraft|\$wincraft|/plugin|/wincraft|https?://", out.read_text())
+bad = re.findall(r"(?i)\binstall\w*|npm|@wincraft|\$wincraft|/plugin|/wincraft|https?://|```|config\.ya?ml|github\.io", out.read_text())
 if bad: sys.exit(f"plugin copy still has banned text: {sorted(set(bad))}")
 
 # ---------- html page ----------

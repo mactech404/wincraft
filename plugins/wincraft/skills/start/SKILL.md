@@ -48,7 +48,7 @@ Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.
 
 1. **Find the project config** at `product/config.yaml`.
    - Missing → first run (also run the **context** skill, `../context/SKILL.md`, right after setup, so the project's own files are read before framing). Say in one or two sentences what this does, then follow **Quick setup** in `../setup/SKILL.md`. Don't block on setup or guardrails: setup must never delay producing the first artifact.
-   - **On the first run, end your first reply with this line**, so the person can find help: "New to Wincraft? Getting started guide: https://mactech404.github.io/wincraft/. Type help any time to see it here."
+   - **On the first run, end your first reply with this line**, so the person can find help: "New to Wincraft? Type help any time to see the getting started guide here."
 1b. **Load project context.** Read `product/context.md`. If it's missing, run the context skill. If context / refresh is `on_change` and its `sources_hash` no longer matches the source files, refresh it first and say so in one line.
 2. **Work out what the person wants:**
    - A new idea or request → start **Ideate** (§4).

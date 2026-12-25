@@ -1,4 +1,4 @@
-<!-- Wincraft v0.4.18 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
+<!-- Wincraft v0.4.19 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License -->
 # Getting started with Wincraft
 
 ## From rough idea to results you can measure

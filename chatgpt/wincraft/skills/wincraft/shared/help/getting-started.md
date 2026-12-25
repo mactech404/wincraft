@@ -1,4 +1,4 @@
-<!-- Wincraft v0.4.18 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand. -->
+<!-- Wincraft v0.4.19 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand. -->
 # Getting started with Wincraft
 
 ## From rough idea to results you can measure
@@ -66,7 +66,7 @@ Everything below is optional. For each item, the table says what happens if you 
 | **A security policy** | Tell Claude where it is | A standard four-level data classification is used. Checks against your own policy aren't called out. |
 | **Operations details**: monitoring, feature flags, release freeze dates | Tell Claude where they are | A generic readiness checklist is used. Tool-specific checks aren't called out. |
 | **Compliance details**: the countries you sell in, laws and policies | Tell Claude | Compliance checks aren't called out, and the missing setup is repeated at the Intent and Ship gates because it is the costliest to miss. Wincraft never says something is "compliant". |
-| **Approvers** | `product/config.yaml`, or tell Claude | You are the approver for everything. |
+| **Approvers** | the settings file in `product/`, or tell Claude | You are the approver for everything. |
 
 Accessibility is on by default, using WCAG 2.2 AA, so you don't need to set it up.
 
@@ -76,28 +76,27 @@ Accessibility is on by default, using WCAG 2.2 AA, so you don't need to set it u
 
 A persona is a short description of one type of customer. Create the folder `product/personas/` and add one text file per persona, for example `casual-buyer.md`:
 
-```
----
-id: P-01
-name: Casual buyer
-role: primary            # primary, secondary or non-target
-evidence: hypothesis     # hypothesis or validated
----
-
-# Persona: Casual buyer
-
-## Who they are
-Buys a camera or lens a few times a year, mostly on their phone.
-
-## Goals
-- Find a fair price quickly.
-
-## Pain points
-- Can't tell if a listing is trustworthy.
-
-## How we know
-Team knowledge. No interviews yet.
-```
+> ---
+> id: P-01
+> name: Casual buyer
+> role: primary            # primary, secondary or non-target
+> evidence: hypothesis     # hypothesis or validated
+> ---
+>
+> # Persona: Casual buyer
+>
+> ## Who they are
+> Buys a camera or lens a few times a year, mostly on their phone.
+>
+> ## Goals
+> - Find a fair price quickly.
+>
+> ## Pain points
+> - Can't tell if a listing is trustworthy.
+>
+> ## How we know
+> Team knowledge. No interviews yet.
+>
 
 You can also say "give me a blank persona template" and Claude will provide one. Use roles, never real people's names. If you don't know much yet, mark `evidence: hypothesis`, and Wincraft will treat the persona as a guess.
 
@@ -201,7 +200,7 @@ It also:
 
 | File | What it is |
 |---|---|
-| `product/config.yaml` | Your settings and approvers |
+| The settings file in `product/` | Your settings and approvers |
 | `product/context.md` | A one-page summary of your project, with the file each line came from |
 | `product/personas/` | Your personas (you write these) |
 | `initiatives/<name>/prd.md` | **The requirements document**: the source of truth for what you're building and why. It lists its contributors and keeps a change history. |

@@ -1,5 +1,5 @@
-<!-- Wincraft v0.4.18 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand: edit GETTING-STARTED.md and run the build. -->
-> **Wincraft v0.4.18** · [Web version with search](https://mactech404.github.io/wincraft/) · [Full reference](REFERENCE.md) · [Releases](https://github.com/mactech404/wincraft/releases) · MIT license
+<!-- Wincraft v0.4.19 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand: edit GETTING-STARTED.md and run the build. -->
+> **Wincraft v0.4.19** · [Web version with search](https://mactech404.github.io/wincraft/) · [Full reference](REFERENCE.md) · [Releases](https://github.com/mactech404/wincraft/releases) · MIT license
 
 # Getting started with Wincraft
 
