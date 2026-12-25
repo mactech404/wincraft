@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Wincraft v0.4.18 · Created 2026-12-24 by Damir Mustafic <mactech404@gmail.com> · MIT License
-"""Builds two things from GETTING-STARTED.md at the repo root:
+"""Builds three things from GETTING-STARTED.md at the repo root (the one file to edit):
+  README.md                                        the front page of the GitHub repository
   docs/index.html                                  the web page
   plugins/wincraft/shared/help/getting-started.md  the copy the help skill shows inside the chat
 The plugin copy leaves out the install step and the install troubleshooting rows, because the plugin
@@ -16,6 +17,12 @@ try:
 except Exception:
     COMMIT = ""
 REPO = "https://github.com/mactech404/wincraft"
+# ---------- repository front page ----------
+_readme_body = re.sub(r"<!--.*?-->\n?", "", SRC, flags=re.S).strip()
+_banner = ("> **Wincraft v" + VERSION + "** · [Web version with search](https://mactech404.github.io/wincraft/) · "
+           "[Full reference](REFERENCE.md) · [Releases](" + REPO + "/releases) · MIT license\n")
+(ROOT / "README.md").write_text("<!-- Wincraft v" + VERSION + " · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand: edit GETTING-STARTED.md and run the build. -->\n"
+    + _banner + "\n" + _readme_body + "\n")
 # ---------- plugin copy ----------
 body = re.sub(r"<!--.*?-->\n?", "", SRC, flags=re.S)
 m = re.search(r"^## Step 1\. Install.*?^---\n", body, flags=re.S | re.M)
