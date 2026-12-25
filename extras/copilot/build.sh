@@ -12,7 +12,7 @@ cp -R "$SRC/skills/discovery/references" "$OUT/stages/references"
 cp "$SRC/LICENSE" "$OUT/LICENSE"
 
 # stage skills become plain instruction files (no front matter), loaded by the main skill
-for s in discovery define setup context; do
+for s in discovery define setup context help; do
   awk 'BEGIN{fm=0} NR==1&&$0=="---"{fm=1;next} fm==1&&$0=="---"{fm=2;next} fm==1{next} {print}' \
     "$SRC/skills/$s/SKILL.md" \
   | sed -e 's#\.\./\.\./shared/#../shared/#g' \
@@ -34,6 +34,7 @@ sed -e 's#^name: start#name: wincraft#' \
     -e 's#\.\./setup/SKILL\.md#stages/setup.md#g' \
     -e 's#\.\./discovery/SKILL\.md#stages/discovery.md#g' \
     -e 's#\.\./define/SKILL\.md#stages/define.md#g' \
+    -e 's#\.\./help/SKILL\.md#stages/help.md#g' \
     -e "s#this skill's folder#this skill's folder#g" \
     -e 's#the \*\*context\*\* skill#the **context** stage#g' \
     -e 's#the context skill#the context stage (stages/context.md)#g' \

@@ -50,11 +50,13 @@ Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.
 
 1. **Find the project config** at `product/config.yaml`.
    - Missing → first run (also run the **context** stage, `stages/context.md`, right after setup, so the project's own files are read before framing). Say in one or two sentences what this does, then follow **Quick setup** in `stages/setup.md`. Don't block on setup or guardrails: setup must never delay producing the first artifact.
+   - **On the first run, end your first reply with this line**, so the person can find help: "New to Wincraft? Getting started guide: https://mactech404.github.io/wincraft/. Type help any time to see it here."
 1b. **Load project context.** Read `product/context.md`. If it's missing, run the context stage (stages/context.md). If context / refresh is `on_change` and its `sources_hash` no longer matches the source files, refresh it first and say so in one line.
 2. **Work out what the person wants:**
    - A new idea or request → start **Ideate** (§4).
    - "Continue", or a reference to an initiative → load its `state.yaml` and resume.
    - "Status", "what's waiting on me" → **Status** (§9).
+   - "Help", "how do I use this", "getting started" → follow `stages/help.md`.
    - "Agenda", "what do we need to decide this week" → working-session agenda (§7.1).
    - An answer to a gate → record it (§7) and continue.
    - Results, feedback, metrics, or an incident for a live initiative → **Operate** (§6).
