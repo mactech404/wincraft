@@ -67,14 +67,14 @@ PRD §3 Accuracy metrics and §4 AI evals; `plan.md`: model, prompt, fallback, a
 
 Add an ai section to the product config with these keys:
 
-- status: configured, skipped, or not applicable (maintained by the skills)
+- status: configured, skipped, or not_applicable (maintained by the skills)
 - policy: the location of the AI use policy (a file or a link), empty if none
 - approved_models: the list of allowed models, empty if none
-- evals: the folder where AI feature evals live, evals by default
+- evals: the folder where AI feature evals live, `evals/` by default
 
 ## Setup: references and defaults
 
-*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
+*How to add references: tell Claude in conversation, or add the keys from the Configuration section to `product/config.yaml` and fill them in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|

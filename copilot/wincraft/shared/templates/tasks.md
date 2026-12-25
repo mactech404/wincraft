@@ -15,7 +15,7 @@ sources:
 
 | **ID** | **Task** | **Story / requirement** | **Acceptance criterion / tests** | **Depends on** | **Parallel?** | **Status** | **PR** | **Result** |
 |---|---|---|---|---|---|---|---|---|
-| T1 | [ ] | [S1 / R1] | [From spec §2] | [ ] | [Y / N] | [todo / doing / in review / done] | [link] | [tests passed / eval score] |
+| T1 | [ ] | [S1 / R1] | [From spec §2] | [ ] | [Y / N] | [todo / doing / in review / done] | [link] | [tests passed / evaluation score] |
 
 ## Coverage
 

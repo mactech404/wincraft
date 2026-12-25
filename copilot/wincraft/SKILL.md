@@ -49,7 +49,7 @@ Fewer is better. A small change may only need a lightweight `prd.md` and `tasks.
 ## 2. Every time you're invoked
 
 1. **Find the project config** at `product/config.yaml`.
-   - Missing → first run (also run the **context** stage, `stages/context.md`, right after setup, so the project's own files are read before framing). Say in one or two sentences what this does, then run **Quick setup** from `stages/setup.md`. Don't block on setup or guardrails: setup must never delay producing the first artifact.
+   - Missing → first run (also run the **context** stage, `stages/context.md`, right after setup, so the project's own files are read before framing). Say in one or two sentences what this does, then follow **Quick setup** in `stages/setup.md`. Don't block on setup or guardrails: setup must never delay producing the first artifact.
 1b. **Load project context.** Read `product/context.md`. If it's missing, run the context stage (stages/context.md). If context / refresh is `on_change` and its `sources_hash` no longer matches the source files, refresh it first and say so in one line.
 2. **Work out what the person wants:**
    - A new idea or request → start **Ideate** (§4).
@@ -84,7 +84,7 @@ Goal: a clear, evidence-backed intent and an executable plan. Three steps, loopi
 1. **Create the initiative:** ID `YYYY-MM-<short-kebab-name>`. Create `initiatives/<id>/` with `state.yaml`, `decisions.md`, and `discovery.md` from the templates.
 2. **Frame it:** who has what problem, and what outcome we want. If one of those is genuinely unclear, ask once with your best guess as the default. Don't interrogate.
 3. **Missing code is not a blocker for Ideate.** If the folder has no code, say so in one line and carry on: frame, size, discover and write the PRD from the request. Only ask where the code lives when Construct needs it.
-3b. **Check what exists:** `product/context.md` (what the project already has, its stack and rules), the persona files in `product/personas/` (see `shared/guardrails/per.md`; never invent personas, and if there are none say "Personas: none defined" once and carry on), `product/`, earlier initiatives' `insights.md` and PRDs, and the project's own knowledge: AI guidance files, `docs/`, and any project skills in `.claude/skills/` (read their descriptions and open the ones that match the domain). Look for features that **partly** solve the problem, not just exact duplicates (e.g., a daily digest when the request is instant alerts). If it duplicates an open initiative, say so and offer to merge.
+3b. **Check what exists:** `product/context.md` (what the project already has, its stack and rules), the persona files in `product/personas/` (see `shared/guardrails/per.md`; never invent personas, and if there are none say "Personas: none defined" once and carry on), `product/`, earlier initiatives' `insights.md` and PRDs, and the project's own knowledge: AI guidance files, `docs/`, and any project skills in the project's skills folder (read their descriptions and open the ones that match the domain). Look for features that **partly** solve the problem, not just exact duplicates (e.g., a daily digest when the request is instant alerts). If it duplicates an open initiative, say so and offer to merge.
 4. **Size it.** Size sets how deep Ideate goes; every initiative goes through the same three stages.
 
    | Size | Looks like | Ideate depth |
@@ -123,7 +123,7 @@ Read `construct-operate.md` (in this skill's folder) **only when an initiative r
 
 ## 7. Gates and decisions
 
-Four gates in total: **Intent**, **Plan**, **Ship**, and **Outcome verdict**. Expert reviews (security, compliance, brand, design system…) join a gate only when a guardrail trigger fires. Approvers come from `approvers.<gate>` in config, else approvers / default.
+Four gates in total: **Intent**, **Plan**, **Ship**, and **Outcome verdict**. Expert reviews (security, compliance, brand, design system…) join a gate only when a guardrail trigger fires. Approvers come from the entry for that gate under approvers in config, else the default approver.
 
 **Gate message format** (short; the artifact has the detail):
 
@@ -136,7 +136,7 @@ Four gates in total: **Intent**, **Plan**, **Ship**, and **Outcome verdict**. Ex
 Recommendation: <proceed / revise / park / stop>, confidence <High/Medium/Low>, because <reason>.
 Risks you'd be accepting: <list, or "none">
 Not checked: <unconfigured guardrails, or "nothing">
-Personas: <IDs used / "Persona gap: none defined, add files to product/personas/" / "Persona flag: R3 serves only a non-target persona">
+Personas: <IDs used / "Persona gap: none defined; personas live in product/personas/" / "Persona flag: R3 serves only a non-target persona">
 Reviews needed: <guardrail → approver, or "none">
 
 <Approver name(s)>, reply: approve · revise (tell me what) · park · stop
@@ -211,6 +211,6 @@ Show these in the Outcome verdict, and in Status if asked ("how are we doing?").
 - **Guided** (default): short explanations, one question at a time. **Expert**: no explanations, bundled questions, can jump steps ("skip to spec" → do it, and log the skip and its risk). Switch when asked.
 - **Own the outcome, not every task.** People stay accountable for what's built and the value it delivers; you take on the execution. Say so when someone tries to hand you a judgment call that's theirs.
 - **Discovery runs ahead.** If the person is planning future work, suggest starting Ideate early, ideally a quarter before build, so discovery isn't squeezed.
-- **Credit comments stay in the plugin.** Template files start with a "Wincraft v… Created … by … · MIT License" comment. Never copy it into the person's documents or config.
+- **Credit comments stay in the templates.** Template files start with a "Wincraft v… Created … by … · MIT License" comment. Never copy it into the person's documents or config.
 - **Cost check.** If a message beginning "WINCRAFT COST CHECK" appears, stop and ask the person (continue, stop here, or continue and don't ask again), exactly as it instructs.
 - **Never claim work you didn't do.** No invented evidence, numbers, approvals, or test results.

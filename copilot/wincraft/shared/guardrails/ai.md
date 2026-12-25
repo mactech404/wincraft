@@ -24,7 +24,7 @@ Two jobs. First, keep the **workflow's** own use of AI safe and transparent. Sec
 |---|---|
 | Company AI use policy | Approved models and providers, data allowed to be sent to them |
 | Applicable AI regulation | Set in CMP config, for example the EU AI Act for EU markets |
-| Eval sets | The project's test cases for AI features |
+| Evaluation sets | The project's test cases for AI features |
 
 ## 4. Rules
 
@@ -45,10 +45,10 @@ Two jobs. First, keep the **workflow's** own use of AI safe and transparent. Sec
 | AI-06 | Users are told when they are interacting with AI or seeing AI-generated content. | Block at the Plan gate | define, spec |
 | AI-07 | AI that makes or heavily influences decisions about people (eligibility, pricing, moderation, ranking of sellers or buyers) has a human review or appeal path and goes to Compliance review. | Block | define |
 | AI-08 | AI output shown to users is filtered for harmful, unsafe, or off-brand content (with BR rules). | Block | spec, engineering |
-| AI-09 | Prompts, models, and eval results are versioned; a model change re-runs evals before release. | Block at the Ship gate | engineering, ship |
+| AI-09 | Prompts, models, and evaluation results are versioned; a model change means repeating the evaluations before release. | Block at the Ship gate | engineering, ship |
 | AI-10 | AI features have a fallback when the model fails or is unavailable, and cost limits (with OPS-09). | Warn | spec |
 | AI-11 | Customer data is used to train or tune models only where terms and consent allow (with CMP-04). | Block | define, spec |
-| AI-12 | Eval scores and user complaints about AI output are reviewed at the Outcome verdict. | Warn | operate |
+| AI-12 | Evaluation scores and user complaints about AI output are reviewed at the Outcome verdict. | Warn | operate |
 
 ## 5. Review triggers
 
@@ -61,27 +61,26 @@ Two jobs. First, keep the **workflow's** own use of AI safe and transparent. Sec
 
 ## 6. In the artifacts
 
-PRD §3 Accuracy metrics and §4 AI evals; `plan.md`: model, prompt, fallback, and cost plan; Ship gate summary with latest eval results.
+PRD §3 Accuracy metrics and §4 AI evals; `plan.md`: model, prompt, fallback, and cost plan; Ship gate summary with latest evaluation results.
 
 ## 7. Configuration
 
-```yaml
-ai:
-  status: configured          # configured | skipped | not_applicable (maintained by the skills)
-  policy: ""                  # path or URL to the AI use policy
-  approved_models: []
-  evals: evals/
-```
+Add an ai section to the product config with these keys:
+
+- status: configured, skipped, or not_applicable (maintained by the skills)
+- policy: the location of the AI use policy (a file or a link), empty if none
+- approved_models: the list of allowed models, empty if none
+- evals: the folder where AI feature evals live, `evals/` by default
 
 ## Setup: references and defaults
 
-*How to add references: tell Claude in conversation, or paste the block from the Configuration section into `product/config.yaml` and fill it in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
+*How to add references: tell Claude in conversation, or add the keys from the Configuration section to `product/config.yaml` and fill them in. See "Adding guardrail references" in `README.md` in this folder for how setup works.*
 
 | **Reference** | **Config key** | **What to provide** | **Example** | **Default if not set** |
 |---|---|---|---|---|
 | AI use policy | ai / policy | Company AI use policy | `docs/policies/ai.md` | none |
 | Approved models | ai / approved_models | Models and providers allowed | `[claude-opus-5-5]` | none |
-| Eval sets | ai / evals | Where AI feature evals live | `evals/` | Created per feature |
+| Evaluation sets | ai / evals | Where AI feature evals live | `evals/` | Created per feature |
 | AI regulation | via compliance / regimes | e.g., `EU_AI_Act` | — | none |
 
 **What Claude asks (only when the product has an AI feature, or at setup if the company has an AI policy):** "Is there an AI use policy or a list of approved models I should follow? Give me a file or list, or say skip."
