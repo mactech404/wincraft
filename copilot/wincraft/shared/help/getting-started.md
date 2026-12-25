@@ -1,11 +1,48 @@
 <!-- Wincraft v0.4.18 · Generated from GETTING-STARTED.md by extras/guide/build.py. Do not edit by hand. -->
 # Getting started with Wincraft
 
-This guide takes you from nothing to your first finished piece of work. Follow the steps in order. Each one says what to do, what Wincraft does, and what you get.
+## From rough idea to results you can measure
 
-**What Wincraft does.** You say what you want to build. Wincraft researches it, writes the documents (a requirements document, a spec and a build plan), builds it, and checks the results. It stops at four decision points, called **gates**, and only you decide. It never approves a gate for you.
+Wincraft turns product work into a clear path from “what if?” to “did it work?” Tell it what you want to build. It helps shape the idea into a product brief, then creates the specifications, build plan, and task list your AI coding tool can work from. After launch, it helps you compare real results with your goals and decide what to do next.
 
-**What you need.** A project folder. Everything else is optional, and each optional item is explained in step 1.
+Wincraft automates product management for AI PDLC.
+
+## Make better product decisions, sooner
+
+Wincraft guides you through discovery, definition and planning so you can test whether an idea is valuable, usable, feasible, and viable before committing to build. For larger initiatives, it checks the idea against your product strategy using the Playing to Win framework.
+
+## Give AI a blueprint it can build from
+
+A loose prompt can leave too much room for interpretation. Wincraft turns product intent into connected documents (named artifact set):
+
+- **PRD:** An ever-evolving record of what you’re building, who it’s for, and why it matters
+- **Spec:** what the product must do now, with acceptance criteria
+- **Plan:** how the work fits your actual project
+- **Tasks:** small, traceable steps for implementation
+
+You review and approve the important decisions. If something isn’t right, ask Wincraft to revise it. It updates the document and brings it back for your review.
+
+## Learn whether the work paid off
+
+Each initiative defines how success will be measured, including a baseline and an expected change. Once the work ships, Wincraft compares the results with those targets and helps you decide whether to iterate, expand, or stop. You can see what changed for users and the business, not just that the work was delivered.
+
+## A practical lifecycle, with you in control
+
+Wincraft organizes the work into three stages:
+
+1. **Ideate:** Is this worth building?
+2. **Construct:** Build the right thing.
+3. **Operate:** Did it work?
+
+It pauses at four decision gates for your approval and never approves a gate on your behalf. Wincraft keeps the process focused on the documents people need to decide and build, without adding ceremony for its own sake.
+
+Wincraft runs in your project folder and stores its work as plain Markdown files in your repository, under `product/` and `initiatives/`. Your product context and decisions stay with the project.
+
+## Get started
+
+You need a project folder. Other setup is optional and explained in step 1.
+
+This guide takes you from an initial idea to your first completed piece of work. Follow the steps in order to see what to do, what Wincraft does, and what you’ll have at the end of each step.
 
 ---
 

@@ -23,8 +23,8 @@ body = body[:m.start()] + body[m.end():]
 def renum(mo):
     n = int(mo.group(1)); return f"## Step {n-1}."
 body = re.sub(r"^## Step (\d+)\.", lambda mo: renum(mo) if int(mo.group(1)) >= 2 else mo.group(0), body, flags=re.M)
-body = body.replace("**What you need.** A project folder, and an AI tool that can run Wincraft (Claude Code, the ChatGPT app, Codex, or GitHub Copilot). Everything else is optional, and each optional item is explained in step 2.",
-                    "**What you need.** A project folder. Everything else is optional, and each optional item is explained in step 1.")
+body = body.replace("You need a project folder and an AI tool that can run Wincraft, such as Claude Code, the ChatGPT app, Codex, or GitHub Copilot. Other setup is optional and explained in step 2.",
+                    "You need a project folder. Other setup is optional and explained in step 1.")
 body = body.replace("Follow the steps in order.", "Follow the steps in order.")
 body = re.sub(r"^\| \"marketplace root does not contain[^\n]*\n", "", body, flags=re.M)
 body = re.sub(r"^\| Nothing happens when you say[^\n]*\n", "", body, flags=re.M)
@@ -58,7 +58,7 @@ while i < len(lines):
     mh = re.match(r"^(#{1,3}) (.*)", l)
     if mh:
         n = len(mh.group(1)); t = mh.group(2)
-        if n == 2: toc.append((slug(t), t))
+        if n == 2 and (toc or t.startswith("Step 1.")): toc.append((slug(t), t))
         parts.append(f'<h{n} id="{slug(t)}">{inline(t)}</h{n}>'); i += 1; continue
     if l.startswith("|"):
         rows = []
@@ -180,6 +180,9 @@ li{margin:.25em 0}
 .tabs.all .panel+.panel{border-top:1px solid var(--border)}
 .ver{margin:12px 4px 2px;padding-top:12px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted-fg);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ver a{color:var(--muted-fg);text-decoration:none}.ver a:hover{color:var(--brand);text-decoration:underline}
+.by{display:flex;align-items:center;gap:10px;margin:10px 4px 2px;font-size:.8rem;color:var(--muted-fg);text-decoration:none}
+.by:hover{color:var(--brand)}
+.by img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
 .ver .sha{font-family:"Geist Mono",ui-monospace,monospace}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .content{min-width:0}
@@ -286,7 +289,9 @@ document.addEventListener("keydown",function(e){
 })();
 """
 FOOT = (f'<div class="ver"><a href="{REPO}/tree/main" rel="noopener">Wincraft v{VERSION}</a>'
-        + (f' <span aria-hidden="true">·</span> <a class="sha" href="{REPO}/commit/{COMMIT}" rel="noopener" title="Latest commit on main">{COMMIT}</a>' if COMMIT else "") + "</div>")
+        + (f' <span aria-hidden="true">·</span> <a class="sha" href="{REPO}/commit/{COMMIT}" rel="noopener" title="Latest commit on main">{COMMIT}</a>' if COMMIT else "") + "</div>"
+        + '<a class="by" href="https://github.com/mactech404" rel="noopener" title="Damir Mustafic on GitHub">'
+          '<img src="creator.png" alt="" width="28" height="28"><span>Created by Damir Mustafic</span></a>')
 page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Getting started with Wincraft</title>
