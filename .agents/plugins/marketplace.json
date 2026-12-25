@@ -1,0 +1,20 @@
+{
+  "name": "wincraft",
+  "interface": {
+    "displayName": "Wincraft"
+  },
+  "plugins": [
+    {
+      "name": "wincraft",
+      "source": {
+        "source": "local",
+        "path": "./chatgpt/wincraft"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Wincraft also runs as an [agent skill](https://developers.openai.com/codex/skill
 | Where | Status |
 |---|---|
 | **Codex CLI** (and the Codex app / IDE extension) | Tested, works with files |
-| **ChatGPT app** (Plugins / Skills) | Installs from the zip (tested). Full runs not tested. See below |
+| **ChatGPT app** (Plugins / Skills) | Installs from the zip or the repository. Full runs not tested. See below |
 
 ## Codex CLI
 
@@ -31,6 +31,18 @@ Wincraft sets itself up on the first run, researches the idea, writes `product/`
 
 OpenAI's help page says Skills are available to eligible ChatGPT Business, Enterprise, Healthcare and Edu workspaces, subject to workspace settings. Free, Plus and Pro are not listed.
 
+**From the repository.** Add a plugin marketplace with these values:
+
+| Field | Value |
+|---|---|
+| Source | `mactech404/wincraft` |
+| Branch or ref | leave empty, or `main` |
+| Path or sparse path | leave empty |
+
+Then install **Wincraft** from that marketplace. If you see "marketplace root does not contain a supported manifest", a path was filled in: clear it and add the marketplace again.
+
+**From the zip.**
+
 1. Download `wincraft-skill-chatgpt-<version>.zip` from the [releases page](https://github.com/mactech404/wincraft/releases).
 2. In ChatGPT, open **Plugins**, add a plugin, and upload the zip. (Path used when tested: **Plugins → Plugin Directory → Skills → Add → Upload from your computer**. Menu names may change.)
 3. Install it from the plugin page (**Install plugin**).
@@ -43,6 +55,8 @@ Things to know:
 - ChatGPT scans uploaded skills. A skill marked "Needs Review" or "Blocked" cannot be used until it passes.
 
 ## Rebuild
+
+This also regenerates `chatgpt/wincraft/`, the installable copy. Don't edit that folder by hand.
 
 ```bash
 bash extras/copilot/build.sh

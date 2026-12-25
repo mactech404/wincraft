@@ -1,0 +1,6 @@
+interface:
+  display_name: "Wincraft"
+  short_description: "Lean product workflow, from idea to results"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#F6C650"

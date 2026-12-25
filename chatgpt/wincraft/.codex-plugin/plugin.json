@@ -1,0 +1,24 @@
+{
+  "name": "wincraft",
+  "version": "0.4.14",
+  "description": "A lean product development workflow: validate an idea with real evidence, define it, build it, and check the results. You decide at four gates.",
+  "author": { "name": "Damir Mustafic", "url": "https://github.com/mactech404" },
+  "homepage": "https://github.com/mactech404/wincraft",
+  "repository": "https://github.com/mactech404/wincraft",
+  "license": "MIT",
+  "keywords": ["product management", "discovery", "prd", "workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Wincraft",
+    "shortDescription": "Lean product workflow",
+    "longDescription": "Takes a product idea from discovery through requirements to build and results. It researches with cited sources, rates its own confidence, sizes the work, and stops at four gates where you decide. Craft builds it. Art knows when to stop.",
+    "developerName": "Damir Mustafic",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/mactech404/wincraft",
+    "defaultPrompt": ["I have an idea for a new feature. Help me validate it.", "Where do my initiatives stand?"],
+    "brandColor": "#F6C650",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

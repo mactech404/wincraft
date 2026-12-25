@@ -50,7 +50,8 @@ echo "built $OUT"
 
 # ChatGPT upload zip (plugin layout: skills/wincraft/SKILL.md at the archive root)
 VER="$(grep -m1 -o '"version": *"[^"]*"' "$SRC/.claude-plugin/plugin.json" | sed 's/.*"\([^"]*\)"$/\1/')"
-ST="$(mktemp -d)"; mkdir -p "$ST/skills"; cp -R "$OUT" "$ST/skills/wincraft"; cp "$ROOT/LICENSE" "$ST/LICENSE"
+# The same layout is kept in chatgpt/wincraft, which .agents/plugins/marketplace.json points to.
+ST="$ROOT/chatgpt/wincraft"; rm -rf "$ST"; mkdir -p "$ST/skills"; cp -R "$OUT" "$ST/skills/wincraft"; cp "$ROOT/LICENSE" "$ST/LICENSE"
 # manifest + icons so ChatGPT shows name, version, links and the icon
 mkdir -p "$ST/.codex-plugin" "$ST/assets" "$ST/skills/wincraft/agents" "$ST/skills/wincraft/assets"
 cp "$SRC/.claude-plugin/icon.png" "$ST/assets/icon.png"; cp "$SRC/.claude-plugin/icon.png" "$ST/assets/logo.png"
@@ -90,5 +91,5 @@ interface:
   brand_color: "#F6C650"
 YAML
 mkdir -p "$ROOT/../dist"; ZIP="$ROOT/../dist/wincraft-skill-chatgpt-$VER.zip"; rm -f "$ZIP"
-(cd "$ST" && zip -qr "$ZIP" . -x '*.DS_Store'); rm -rf "$ST"
+(cd "$ST" && zip -qr "$ZIP" . -x '*.DS_Store')
 echo "zip $ZIP"
