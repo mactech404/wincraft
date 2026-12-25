@@ -82,7 +82,7 @@ Goal: a clear, evidence-backed intent and an executable plan. Three steps, loopi
 1. **Create the initiative:** ID `YYYY-MM-<short-kebab-name>`. Create `initiatives/<id>/` with `state.yaml`, `decisions.md`, and `discovery.md` from the templates.
 2. **Frame it:** who has what problem, and what outcome we want. If one of those is genuinely unclear, ask once with your best guess as the default. Don't interrogate.
 3. **Missing code is not a blocker for Ideate.** If the folder has no code, say so in one line and carry on: frame, size, discover and write the PRD from the request. Only ask where the code lives when Construct needs it.
-3b. **Check what exists:** `product/context.md` (what the project already has, its stack and rules), the persona files in `product/personas/` (see `../../shared/guardrails/per.md`; never invent personas, and if there are none say "Personas: none defined" once and carry on), `product/`, earlier initiatives' `insights.md` and PRDs, and the project's own knowledge: AI guidance files, `docs/`, and any project skills in the project's skills folder (read their descriptions and open the ones that match the domain). Look for features that **partly** solve the problem, not just exact duplicates (e.g., a daily digest when the request is instant alerts). If it duplicates an open initiative, say so and offer to merge.
+3b. **Check what exists:** `product/context.md` (what the project already has, its stack and rules), the persona files in `product/personas/` (see `../../shared/guardrails/per.md`; never invent personas, and if there are none say "Personas: none defined", suggest the person create persona files there, and carry on), `product/`, earlier initiatives' `insights.md` and PRDs, and the project's own knowledge: AI guidance files, `docs/`, and any project skills in the project's skills folder (read their descriptions and open the ones that match the domain). Look for features that **partly** solve the problem, not just exact duplicates (e.g., a daily digest when the request is instant alerts). If it duplicates an open initiative, say so and offer to merge.
 4. **Size it.** Size sets how deep Ideate goes; every initiative goes through the same three stages.
 
    | Size | Looks like | Ideate depth |
@@ -131,10 +131,11 @@ Four gates in total: **Intent**, **Plan**, **Ship**, and **Outcome verdict**. Ex
 
 <2–4 sentences: what we now know>
 
+Size: <XS / S / M / L / Urgent>, because <one-line reason>.
 Recommendation: <proceed / revise / park / stop>, confidence <High/Medium/Low>, because <reason>.
 Risks you'd be accepting: <list, or "none">
 Not checked: <unconfigured guardrails, or "nothing">
-Personas: <IDs used / "Persona gap: none defined; personas live in product/personas/" / "Persona flag: R3 serves only a non-target persona">
+Personas: <IDs used / "None defined. Create persona files in product/personas/ so the scope can name who it is for." / "Persona flag: R3 serves only a non-target persona">
 Reviews needed: <guardrail → approver, or "none">
 
 <Approver name(s)>, reply: approve · revise (tell me what) · park · stop
@@ -205,7 +206,7 @@ Show these in the Outcome verdict, and in Status if asked ("how are we doing?").
 - **Plain language.** Explain a term the first time ("the PRD, the document that says what we're building and how we'll know it worked").
 - **One message per step** for questions, each with a suggested answer.
 - **Say what happens next** at the end of every message.
-- **Closing message at a gate or stop.** The chat message must stand on its own; the artifact has the detail, but the person shouldn't have to open it to judge. When you stop for a decision, the message always includes: the **size** with a one-line reason; the **overall confidence** (High/Medium/Low) with what it rests on; every outside source as a link with its **access date**, called "External signal" (never Customer evidence, never High confidence on its own); and which claims are assumptions. Then end with the decision options. For the Intent gate those are **proceed · test first · stop** (proceed = approve), plus the recommended one. If research found nothing relevant, say "Nothing found" plainly.
+- **Closing message at a gate or stop.** The chat message must stand on its own; the artifact has the detail, but the person shouldn't have to open it to judge. When you stop for a decision, the message always includes: the **size** with a one-line reason; the **overall confidence** (High/Medium/Low) with what it rests on; every outside source as a link with its **access date**, called "External signal" (never Customer evidence, never High confidence on its own); which claims are assumptions; and a separate **Personas** line, which names the persona IDs used or, if there are none, says none are defined and suggests creating persona files in `product/personas/`. Always write the size as its label (XS, S, M, L or Urgent), even when the message is short, and don't fold the size or personas into another line. Then end with the decision options. For the Intent gate those are **proceed · test first · stop** (proceed = approve), plus the recommended one. If research found nothing relevant, say "Nothing found" plainly.
 - **Guided** (default): short explanations, one question at a time. **Expert**: no explanations, bundled questions, can jump steps ("skip to spec" → do it, and log the skip and its risk). Switch when asked.
 - **Own the outcome, not every task.** People stay accountable for what's built and the value it delivers; you take on the execution. Say so when someone tries to hand you a judgment call that's theirs.
 - **Discovery runs ahead.** If the person is planning future work, suggest starting Ideate early, ideally a quarter before build, so discovery isn't squeezed.
