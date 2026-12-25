@@ -1,6 +1,6 @@
 {
   "name": "wincraft",
-  "version": "0.4.15",
+  "version": "0.4.16",
   "description": "A lean product development workflow: validate an idea with real evidence, define it, build it, and check the results. You decide at four gates.",
   "author": { "name": "Damir Mustafic", "url": "https://github.com/mactech404" },
   "homepage": "https://github.com/mactech404/wincraft",

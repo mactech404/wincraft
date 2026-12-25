@@ -7,6 +7,7 @@ version: 0.1
 status: [draft | in_review | approved | superseded]
 owner: [Name]
 approvers: [Names, from product/config.yaml]
+contributors: [Names of everyone who has written, edited or reviewed this PRD, with Claude listed as "Claude (AI-assisted)"]
 created: [YYYY-MM-DD]
 updated: [YYYY-MM-DD]
 sources:                              # upstream artifacts this PRD is built from
@@ -39,6 +40,7 @@ personas_used: []                     # persona IDs from product/personas/, or [
 - 8. Risks & Open Questions
 - 9. Launch, Adoption & Results
 - 10. Decisions
+- 11. Contributors and changes
 - PRD readiness check (Intent gate)
 
 
@@ -235,6 +237,14 @@ personas: []           # persona IDs this serves, or "(none defined)" / "not app
 |---|---|---|---|
 | *[YYYY-MM-DD]* | *[e.g., Intent gate approved: proceed to spec with A3 at Low confidence]* | *[Name]* | *[ ]* |
 
+## 11. Contributors and changes
+
+*Everyone who has worked on this PRD, and what each person changed, one row per edit. Add a row every time the PRD changes and add the person to `contributors` in the front matter. Name the person who asked for or approved the change, and say when Claude drafted it.*
+
+| **Version** | **Date** | **Who** | **What changed** |
+|---|---|---|---|
+| *[0.1]* | *[YYYY-MM-DD]* | *[Name, and "Claude (AI-assisted)" if drafted by Claude]* | *[e.g., First draft from discovery]* |
+
 ## PRD readiness check (Intent gate)
 
 *the define skill checks these before asking for approval and reports any that fail.*
@@ -248,6 +258,7 @@ personas: []           # persona IDs this serves, or "(none defined)" / "not app
 - [ ] Every requirement names its persona (or says "unspecified" because none are defined); personas used are listed in the Intent summary.
 - [ ] Amendments only: existing behavior, unchanged behavior, and regression needs are stated.
 - [ ] Open questions that block the technical design are resolved or have an owner.
+- [ ] Contributors are named in the front matter, and every version has a row in section 11 saying who changed what.
 - [ ] `Guardrails.md` checks pass: no open Blocks, and every open Warn is listed for the approver.
 
 **Principle:** *Only add content that helps a person decide or helps an assistant build. Everything else is theater.*

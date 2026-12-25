@@ -16,7 +16,7 @@
 - **Link, don't paste.** The PRD is the synthesis. Research, designs, and the technical design live in their own files; link to them. Downstream, `spec.md` holds precise requirements, `plan.md` how it's built, and `tasks.md` the work items.
 - **Label the evidence.** Every claim that a decision rests on carries one of these labels: **Customer evidence**, **External signal** (cited), **Team knowledge**, **Assumption**, **Recommendation**. Never present an assumption as a fact.
 - **A living record of intent.** This PRD is the source of truth for what we're building and why, for people and assistants. When the build or production results change direction, update it as a new version; don't let it drift.
-- **Version history is git.** Don't keep a manual change log beyond the decisions table in section 10.
+- **Name the contributors and the changes.** List everyone who worked on the PRD in the front matter, and add a row to section 11 for every version saying who changed what. The decisions table in section 10 stays for gate decisions.
 
 **The thinking is the work. The document is the record, written so that people and AI assistants can both act on it.**
 

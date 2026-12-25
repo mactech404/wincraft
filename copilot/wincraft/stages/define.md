@@ -20,7 +20,9 @@ If invoked directly with no initiative, create one first, briefly, following the
 |---|---|
 | Size M or L | Full PRD |
 | Size S | **Amendment**: fill §4A instead of the requirements tables; sections that don't change become "Unchanged, see <existing PRD>" |
-| Size XS | **Lightweight**: header, §2 (one row), §4 (in/out of scope + 1–3 requirements), §10. Everything else "N/A because minor change". |
+| Size XS | **Lightweight**: header, §2 (one row), §4 (in/out of scope + 1–3 requirements), §10, §11. Everything else "N/A because minor change". |
+
+**Every form is built from the template file, never from memory.** Copy `../shared/templates/prd.md` first, then fill it. Keep its whole front matter (every key, including `sources` and `downstream`), its guardrail notice line, and its exact section numbers and titles for the sections you keep. Don't rename, reorder or invent headings. For size M, L and S, a section that doesn't apply stays in place with one line saying why. For size XS, leave skipped sections out entirely so the PRD stays short. Run the readiness check at the end of the template for every form, and tick a box only when that item is fully met; leave it unticked with a one-line reason when it isn't (for example, open questions that still block the design), and apply the guardrail specs the main Wincraft skill points to for this step.
 
 ## Steps
 
@@ -45,7 +47,9 @@ Before drafting, one sentence: "Now I'll write the PRD: the document that says w
 
 ## Keeping it alive
 
-The PRD is the source of truth for intent, for people and assistants. When something changes later (a spec delta in Construct, an insight in Operate, a decision that supersedes an earlier one), update `prd.md` as a new version and note it in §10 Decisions. Don't let it drift from what's actually built.
+The PRD is the source of truth for intent, for people and assistants. When something changes later (a spec delta in Construct, an insight in Operate, a decision that supersedes an earlier one), update `prd.md` as a new version, note it in §10 Decisions if it is a decision, and add a row to §11 Contributors and changes. Don't let it drift from what's actually built.
+
+**Contributors and changes (every size).** Name the contributors in the front matter and in §11, including for XS and lightweight PRDs. On every edit, add the person to the contributors list if they are new and add one row to §11: version, date, who, and what changed. Use the person's name from the project settings, from what they told you, or from the approvals so far; if you don't know it, ask once. List yourself as "Claude (AI-assisted)" on the rows you drafted.
 
 ## Building it together
 
